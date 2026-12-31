@@ -1,0 +1,44 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets/
+
+# IDE & build outputs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Build outputs
+bin/
+obj/
+.next/
+out/
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Runtime
+tmp/
+cache/
+.cache/
+
+# Code graph, rebuilt locally by Graphify
+graphify-out/
+# Node specific
+node_modules/
+.npm/
+.next/
+out/
