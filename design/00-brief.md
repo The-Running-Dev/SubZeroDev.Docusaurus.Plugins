@@ -37,6 +37,8 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   without rebuilding that site.
 - Publishing, updating and deleting an article leaves the application image, built assets, route
   table and container start time unchanged.
+- After a publish, update or delete on the Journal, the home and tag listings, search, RSS, Atom,
+  sitemap and MCP content bundle all reflect it, without a rebuild.
 - A published article returns HTTP 200 with its title, canonical URL, metadata and readable body
   without JavaScript. An unknown or removed path returns a real 404.
 - A broken or interrupted publication leaves the previous content live, and an earlier content
