@@ -79,8 +79,8 @@ Plan: [05-first-proof-plan.md](05-first-proof-plan.md).
 - The Journal had 335 public articles and 6 documentation pages on 2026-12-30, all Markdown.
 - The Journal's article source, authoring history and validation stay as they are at first.
 - Production is my VPS, using my existing infrastructure and deployment conventions.
-- The live site and its current publishing keep working until cutover. GitHub Pages stays as the
-  fallback until an agreed observation period ends.
+- The live site and its current publishing keep working until cutover. After cutover the Journal is
+  not published from GitHub Pages, and GitHub Pages is not a fallback.
 - Secrets and private infrastructure details stay out of this repository, its fixtures, build logs
   and published data.
 
@@ -94,7 +94,6 @@ Maintained.
 - Assumed: a separate content repository is a later follow-up, not part of this work.
 - Optional safeguard, not required: the publisher rejects a Markdown file that contains React code,
   with a clear message.
-- Open: how long to observe the VPS before the GitHub Pages fallback is removed. The handoff
-  suggests 48 to 72 hours with at least one real publication.
+- Open: what the rehearsed rollback goes back to, now that GitHub Pages is not a fallback.
 - Open: whether the plugin also goes to GitHub Packages, or only to npmjs.com.
 - Open: whether static-only hosting, such as GitHub Pages, is supported for third-party sites.
