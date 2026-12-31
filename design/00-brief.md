@@ -1,0 +1,81 @@
+# Brief — Docusaurus runtime content plugin
+
+> The problem, the non-goals and the definition of done are mine. A model may interrogate this
+> file (`/brief`) or type it from my answers (`/interview`). It may not originate it from an idea.
+
+## Problem
+Publishing content on a Docusaurus site means rebuilding it, because article data, per-article
+routes, bundles and static generation are all coupled to the build. I want to publish new, changed
+and deleted content without rebuilding or restarting the site.
+
+The problem is that coupling, not Docusaurus, React or the theme system. Docusaurus stays.
+
+The result is a reusable open-source plugin, proven against my existing Journal
+(`blog.subzerodev.com`), followed by a lossless migration of the Journal from GitHub Pages to my VPS.
+
+This brief covers that whole programme: the plugin, the Journal adapter and publisher, and the VPS
+migration. The Journal's changes land in its own repository.
+
+## What we do instead today (and what it costs)
+Each publication runs CI, which builds the whole static site and deploys it to GitHub Pages.
+On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docusaurus build.
+
+## Who it is for
+- Me, for the Journal.
+- Any developer with their own Docusaurus site, who must be able to use the plugin without any
+  SubZeroDev package or private registry.
+
+## Non-goals
+- Replacing Docusaurus, forking it, or carrying a permanent core patch.
+- Another CMS, static-site generator or framework, or a rewrite of the Journal.
+- A broad redesign of the Journal or its theme.
+- A message broker in the first version.
+- Running downloaded content as code (arbitrary MDX, JSX import paths or evaluated JavaScript).
+
+## Definition of done
+- A developer can install the public plugin from npm into a clean site and publish a new page
+  without rebuilding that site.
+- Publishing, updating and deleting an article leaves the application image, built assets, route
+  table and container start time unchanged.
+- A published article returns HTTP 200 with its title, canonical URL, metadata and readable body
+  without JavaScript. An unknown or removed path returns a real 404.
+- A broken or interrupted publication leaves the previous content live, and an earlier content
+  snapshot can be restored.
+- The Journal works at its original URLs on the VPS with what it has today, including clean mode,
+  search, complete RSS and Atom feeds, sitemap, SEO, redirects and the read-only MCP content bundle.
+- Parity is measured against a freshly captured baseline of the live site, and rollback has been
+  rehearsed, before the production domain moves.
+- The production cutover happens only after my explicit go-ahead.
+- The plugin has a public release with documentation, a runnable neutral example, and a draft
+  write-up for the Docusaurus community that I submit myself.
+- If any of these is not met, the work is not reported as done and the domain is not cut over.
+
+## Narrowest useful version
+A routing proof in a minimal sample site: build once, then publish an article with a never-before-seen
+slug as data only. It loads by direct URL and by in-app navigation, an unknown path returns 404, and
+the built bundles, route table and process start time are unchanged. Updating and deleting work too.
+The chosen routing mechanism is recorded as a decision before features are added.
+
+## Environment
+- TypeScript and React plugin, published to npm as
+  `@absolutezerodev/docusaurus-plugin-runtime-content` from this repository.
+- Docusaurus 3.10.2 is the first supported version. The range widens only after CI proves it.
+- The Journal had 335 public articles and 6 documentation pages on 2026-12-30, all Markdown.
+- The Journal's article source, authoring history and validation stay as they are at first.
+- Production is my VPS, using my existing infrastructure and deployment conventions.
+- The live site and its current publishing keep working until cutover. GitHub Pages stays as the
+  fallback until an agreed observation period ends.
+- Secrets and private infrastructure details stay out of this repository, its fixtures, build logs
+  and published data.
+
+## Lifespan
+Maintained.
+
+## Assumptions and open questions
+- Assumed: "Maintained" follows from a public release with a version and support policy.
+- Assumed: the non-goals list is drawn from limits the handoff states. Its conditional ones are
+  left out: a core patch may be proposed for approval if no extension point works.
+- Assumed: a separate content repository is a later follow-up, not part of this work.
+- Open: how long to observe the VPS before the GitHub Pages fallback is removed. The handoff
+  suggests 48 to 72 hours with at least one real publication.
+- Open: whether the plugin also goes to GitHub Packages, or only to npmjs.com.
