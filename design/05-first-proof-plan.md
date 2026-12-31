@@ -16,9 +16,14 @@ A newly published page is provided by server-side rendering.
    and that in-app navigation reaches it.
 4. Confirm the built bundles, route table and process start time are unchanged, and that update and
    delete behave the same way.
-5. Record the routing and rendering mechanism as a decision before any feature is added.
+5. In the same production build, with the real theme, repeat add, update and delete for one
+   documentation page, including its sidebar entry, and one JSON page. Check direct loading, the raw
+   response, HTTP status, history and anchors, and navigation both ways between these and built
+   pages, without a full page reload.
+6. Record the routing and rendering mechanism as a decision before any feature is added.
 
-The proof fails if step 2 or 3 cannot be met without a patched or forked Docusaurus core.
+The proof fails if steps 2, 3 or 5 cannot be met without a patched or forked Docusaurus core. A
+separate renderer that does not use the site's theme and router does not pass.
 
 ## Open
 
