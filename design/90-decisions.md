@@ -4,6 +4,15 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldest word for word into `design/decisions/` and lists every entry in an `## Index` here; `--show "<words>"` prints an archived one.
 
+## 2026-12-31 — The web server sends unknown addresses to a content loader route
+
+- **Context:** a direct link to a new page has no file. Replaces the general "fallback page" wording
+  below. The author's choice.
+- **Chosen:** a rewrite to the catch-all content route; a redirect carrying the original path where a
+  host cannot rewrite.
+- **Rejected:** relying on the router alone (the server answers before it runs); a custom error page
+  (answers "not found" for real pages), left uncovered for now.
+
 ## 2026-12-31 — Small choices for the first version
 
 - **Context:** needed to build; each is easy to change later.

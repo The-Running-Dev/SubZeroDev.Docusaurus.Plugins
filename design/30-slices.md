@@ -7,12 +7,13 @@ server phase has no slices yet.
 Status: todo
 Delivers: A site author can add a page to the content list of an already built site and a visitor can
 open it, by its link or from inside the site, without the site being rebuilt.
-Touches: Build integration, Browser runtime, Format; a sample site
+Touches: Build integration, Browser runtime, Format; a sample site and its web server settings
 Depends on: none
 Acceptance:
   - S1.1 After one production build of the sample site, adding an entry and its file to a hand-written
     manifest makes `/content/never-seen-before` show that entry's title and its body as plain text,
-    when served by a static server that answers unknown addresses with the build's `404.html`.
+    when served by a web server that rewrites unknown addresses below `/content` to the content
+    loader. The response status is 200 and the address bar is unchanged.
   - S1.2 Following a link to that address from a built page shows it without a full page load.
   - S1.3 `/content/missing` shows the site's not-found view; a built page still opens.
   - S1.4 The hashes of all files in the build output are the same before and after the addition.
@@ -20,7 +21,12 @@ Acceptance:
     built pages work.
   - S1.6 The above passes as an automated browser test in CI on Docusaurus 3.10.2, with no patch to
     Docusaurus. If it cannot, stop and reopen the design.
-Out of scope: Markdown rendering, the publisher, listings, styling.
+  - S1.7 With the server set to redirect to `/content/?path=/content/never-seen-before` instead, the
+    same page shows and the address bar reads `/content/never-seen-before`. A `path` outside
+    `/content` is ignored.
+  - S1.8 An address that has a built file is served that file, not the loader.
+Out of scope: Markdown rendering, the publisher, listings, styling, hosts that offer only a custom
+error page.
 
 ## S2 — Publish with one command
 Status: todo

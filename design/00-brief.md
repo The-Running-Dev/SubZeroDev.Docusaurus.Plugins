@@ -48,8 +48,8 @@ not matter yet.
 - redirects and a private manifest;
 - moving the Journal, which depends on the items above.
 
-In the first version a static host must answer unknown addresses with the site's fallback page
-(`404.html` or a single-page rewrite), so that a direct link to a new page loads.
+In the first version the web server must send unknown addresses to the plugin's content loader, by
+rewrite or else redirect, so that a direct link to a new page loads.
 
 ## Definition of done
 - A developer can install the public plugin from npm into a clean site and publish a new page
@@ -152,7 +152,7 @@ Maintained.
   with a clear message.
 - There is no rollback of the move to the VPS at this point, so none is rehearsed.
 - Deferred: the plugin also goes to GitHub Packages, after npmjs.com.
-- The first version runs on a static host that can serve a fallback page. Whether GitHub Pages is
+- The first version runs on a static host that can rewrite or redirect unknown addresses. Whether GitHub Pages is
   supported and documented for third-party sites is still undecided.
 - For design: how quickly a removal must reach the site's own caches. No figure is set.
 - Open, to decide later: must a newly published page be readable without JavaScript? These depend on

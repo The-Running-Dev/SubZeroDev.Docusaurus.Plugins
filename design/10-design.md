@@ -60,10 +60,16 @@ current. It matches the visitor's address to an entry, fetches that content file
 the site's layout and creates the links, listings and sidebar. Moving between pages uses the same
 manifest without a full page load. A refresh fetches the manifest again.
 
-**Direct link to a new page.** No file exists at that address, so the static host must answer with
-the site's fallback page (`404.html` or a single-page rewrite). The site then loads and the runtime
-shows the page. Depending on the host, the response status is either "found" for unknown pages too,
-or "not found" for real new pages. The visitor sees the right thing either way.
+**Direct link to a new page.** No file exists at that address, so the web server sends it to the
+**content loader**: the catch-all route the plugin built for that runtime address. The loader looks
+the address up in the manifest and shows the page. Built files and pages are served first; only
+unknown addresses reach the loader.
+
+- **Rewrite (preferred):** the server answers with the loader's file and the browser keeps the page's
+  real address. The status is "found", for addresses that turn out not to exist as well.
+- **Redirect (for hosts that cannot rewrite):** the server redirects to the loader and passes the
+  original path along. The loader puts that path back in the address bar. It accepts only a path
+  below a runtime address.
 
 **Publication.** The author runs the publisher. It reads the source, normalizes and checks every
 address against the other entries and the built address list, writes new content files, and then
@@ -86,7 +92,7 @@ more runtime addresses, builds once and deploys. From then on they run the publi
 upload the publish folder. An upgrade is a new package version followed by a site build; published
 content is left in place.
 
-The host must do three things: serve the fallback page for unknown addresses, not cache the manifest
+The host must do three things: rewrite or redirect unknown addresses to the content loader, not cache the manifest
 without checking it, and, if the content is on another origin, allow the site to read it.
 
 ## Failure modes
@@ -96,7 +102,7 @@ without checking it, and, if the content is on another origin, allow the site to
 | Manifest cannot be fetched or has the wrong shape | Fetch or shape check fails | Runtime pages show an error with a retry; built pages work | Unchanged |
 | Content file missing (removed or replaced since the manifest was read) | "Not found" on the file | The browser reloads the whole page once, then shows not-found or an error | Unchanged |
 | Address not in the manifest | No match | The site's not-found view | Unchanged |
-| Host has no fallback | Direct link shows the host's own error page | Documented host requirement; the sample site shows the setup | Unchanged |
+| Server not set to send unknown addresses to the loader | Direct link shows the host's own error page | Documented host requirement; the sample site shows the setup | Unchanged |
 | Hostile content | Renderer | Disallowed markup and link targets are dropped | Unchanged |
 | Publisher stops part way | Error or interrupted command | The old manifest and its files stay live; the next run cleans up | Extra unused files |
 | Address collision or older publication | Publisher check | Publication refused, with the reason | Unchanged |
@@ -137,6 +143,6 @@ publish.
   feed and SEO items are dropped.
 - Must a new page be readable without JavaScript, and is server rendering used? (Open in the brief.)
 
-**To prove first:** that a direct link to a new address, answered by the fallback page, renders
-correctly in a production build of the supported Docusaurus version. If it cannot without patching
+**To prove first:** that a direct link to a new address, sent to the content loader by the web server,
+renders correctly in a production build of the supported Docusaurus version. If it cannot without patching
 Docusaurus, this design is wrong and comes back for review.

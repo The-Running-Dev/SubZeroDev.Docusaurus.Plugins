@@ -64,6 +64,10 @@ export interface AddressConflict {
 }
 ```
 
+The web server sends unknown addresses below a runtime address to that address's content loader:
+by rewrite (preferred), or by redirect to `<runtime address>/?path=<original path>`. The loader
+ignores a `path` that is not below a runtime address.
+
 The publisher functions are also a command: `publish`, `restore`, `check-release`.
 
 ## Persisted schemas
