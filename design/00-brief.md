@@ -86,6 +86,8 @@ Maintained.
 - Assumed: the non-goals list is drawn from limits the handoff states. Its conditional ones are
   left out: a core patch may be proposed for approval if no extension point works.
 - Assumed: a separate content repository is a later follow-up, not part of this work.
+- Optional safeguard, not required: the publisher rejects a Markdown file that contains React code,
+  with a clear message.
 - Open: how long to observe the VPS before the GitHub Pages fallback is removed. The handoff
   suggests 48 to 72 hours with at least one real publication.
 - Open: whether the plugin also goes to GitHub Packages, or only to npmjs.com.
