@@ -53,8 +53,8 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - Downloaded content cannot inject script into a page: it is treated as untrusted when rendered, on
   the server and in the browser, and tests with malicious samples show it. Plan:
   [06-script-injection-plan.md](06-script-injection-plan.md).
-- Publishing refuses an address the site already uses, so a new article can neither hide an existing
-  page nor be hidden by one.
+- Publishing refuses to add a new page at an address the site already uses, so it can neither hide an
+  existing page nor be hidden by one.
 - An older publication never overwrites a newer one, whichever finishes first.
 - Removed content stays removed, including after an earlier snapshot is restored and in cached copies.
 - A release or rollback of the site itself leaves published pages working.
