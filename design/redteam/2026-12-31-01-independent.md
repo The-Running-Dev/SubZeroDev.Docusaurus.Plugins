@@ -7,10 +7,10 @@ private tooling were replaced with neutral wording.
 
 | Finding | State | Where |
 |---|---|---|
-| F16 removal, restore and caches | Rules written; republishing and cache scope await the author | Brief, definition of done and open questions; 07 scenarios |
+| F16 removal, restore and caches | Addressed; the author ruled a deliberate republish may restore. Cache timing left to design | Brief, definition of done; 07 scenarios |
 | F17 circular cutover condition | Addressed | Brief, definition of done; 07 scenarios |
 | F18 mixed publication state | Addressed | Brief, definition of done; 07 scenarios |
-| F19 article-only proof | Proof widened; project and series lists await the author | Brief, narrowest version and open questions; 05 plan |
+| F19 article-only proof | Addressed; the author ruled the project and series lists are data | Brief, definition of done and narrowest version; 05 plan; 07 scenarios |
 | F20 address ownership | Addressed | Brief, definition of done; 07 scenarios |
 | F21 script injection coverage | Addressed | Brief, definition of done; 06 plan |
 | F22 Journal draft and unlisted behaviour | Addressed | Brief, definition of done; 07 scenarios |

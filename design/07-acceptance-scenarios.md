@@ -13,7 +13,9 @@ it selects no mechanism. None of these has been run.
    site's own caches. B is back.
 5. A stale publication job is rejected and does not undo the deletion.
 
-Whether A can later be republished, and the cache scope and timing, are open in the brief.
+6. A deliberate republish of A succeeds.
+
+How quickly a removal must reach the site's own caches is left to design.
 
 ## Coherent publication (F18)
 
@@ -29,6 +31,11 @@ Whether A can later be republished, and the cache scope and timing, are open in 
   listing or tag route, a redirect or alias, and a rename onto a used address. Existing content and its
   address are unchanged.
 - A site release or rollback that introduces a conflicting route is refused.
+
+## Data-only pages (F19)
+
+- Change a project or series list and publish. The page shows it without a rebuild, with its design
+  unchanged.
 
 ## Journal publishing rules (F22)
 

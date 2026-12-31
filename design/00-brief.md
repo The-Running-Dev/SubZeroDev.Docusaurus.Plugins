@@ -41,7 +41,9 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   be added, changed and deleted. Published content is data only (the Journal's articles and docs
   are written in Markdown and may be delivered as JSON; other pages are JSON), shown through a
   content plugin with its own styling, with no versioned schema and no component registry. Pages
-  written in React or MDX still need a rebuild.
+  written in React or MDX still need a rebuild. Curated lists shown on a React page, such as the
+  Journal's project and series lists, are data too and publish without a rebuild; the page design
+  stays in the plugin or theme.
 - Publishing, updating and deleting an article leaves the application image, built assets, route
   table and container start time unchanged.
 - After a publish, update or delete on the Journal, the home and tag listings, search, RSS, Atom,
@@ -61,8 +63,9 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - An older publication never overwrites a newer one, whichever finishes first.
 - Removed content stays removed from everything the site serves, including pages, data files, search,
   feeds, sitemap, the MCP bundle and the site's own caches, also after an earlier snapshot is
-  restored. A restore is a new publication that I authorize, not an old one arriving late. Copies
-  already downloaded, or cached by others, are outside this.
+  restored. A restore is a new publication that I authorize, not an old one arriving late. A deleted
+  article comes back only when I deliberately publish it again. Copies already downloaded, or cached
+  by others, are outside this.
 - A release, upgrade or rollback of the site itself keeps the latest published content and leaves it
   rendering, and tests show it.
 - A publication becomes visible as a whole: pages, listings and their paging, search, feeds, sitemap,
@@ -136,7 +139,4 @@ Maintained.
 - There is no rollback of the move to the VPS at this point, so none is rehearsed.
 - Deferred: the plugin also goes to GitHub Packages, after npmjs.com.
 - Deferred: maybe support static-only hosting, such as GitHub Pages, for third-party sites.
-- Open: may a later publication that I explicitly approve bring a deleted article back?
-- Open: which caches does the site control, and how quickly must a removal reach them?
-- Open: do the curated project and series lists inside the Journal's React pages become data that
-  publishes without a rebuild, with the page design staying code?
+- For design: how quickly a removal must reach the site's own caches. No figure is set.
