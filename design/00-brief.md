@@ -40,7 +40,8 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - Everything publishes without a rebuild: articles, documentation pages and standalone pages alike can
   be added, changed and deleted. Published content is data only (the Journal's articles and docs
   are written in Markdown and may be delivered as JSON; other pages are JSON), shown through a
-  content plugin with its own styling, with no versioned schema and no component registry. Pages written in React or MDX still need a rebuild.
+  content plugin with its own styling, with no versioned schema and no component registry. Pages
+  written in React or MDX still need a rebuild.
 - Publishing, updating and deleting an article leaves the application image, built assets, route
   table and container start time unchanged.
 - After a publish, update or delete on the Journal, the home and tag listings, search, RSS, Atom,
@@ -68,6 +69,7 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - The Journal's published content is backed up.
 - The production cutover happens only after my explicit go-ahead.
 - Once the new server is live, the Journal's GitHub Pages publishing is removed, as part of the move.
+- Only tested Docusaurus versions are supported, and the documentation says which.
 - The plugin has a public release with documentation, a runnable neutral example, and a draft
   write-up for the Docusaurus community that I submit myself.
 - If any of these is not met, the work is not reported as done and the domain is not cut over.
