@@ -52,6 +52,7 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   [06-script-injection-plan.md](06-script-injection-plan.md).
 - An older publication never overwrites a newer one, whichever finishes first.
 - Removed content stays removed, including after an earlier snapshot is restored and in cached copies.
+- A release or rollback of the site itself leaves published pages working.
 - A broken or interrupted publication leaves the previous content live, and an earlier content
   snapshot can be restored.
 - The Journal works at its original URLs on the VPS with what it has today, including clean mode,
