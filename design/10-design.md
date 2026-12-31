@@ -16,7 +16,8 @@ The server comes in a later phase and works with this browser side. See the
 - The plugin has nothing to do with how content gets to the manifest URL (author's choice).
 - Search engines and link previews do not matter in this version (author's choice).
 - **Assumed:** one site and at most a few thousand pages.
-- **Assumed:** the Journal's articles should later look close to today, not pixel for pixel.
+- Content is styled by the site's existing styles. The plugin builds no header, masthead, sidebar or
+  layout of its own (author's choice).
 - This version is built against a sample site with hand-written content files.
 
 ## Data model
@@ -27,7 +28,7 @@ The server comes in a later phase and works with this browser side. See the
 | Page entry (in the manifest) | Identity, address, kind (article, doc, page), title, summary, date, tags, sidebar position, content file name | Outside the plugin | Browser |
 | Content file and asset | Page body, data or image | Outside the plugin | Browser |
 
-- Listings, tag pages and sidebars are derived in the browser from the manifest. They are not stored.
+- Listings and tag pages are derived in the browser from the manifest. They are not stored.
 - The manifest is kept in memory for one page load. Nothing is stored in the browser between loads.
 - The format is described in the [contract](20-contract.md#content-format), so that any tool can
   produce it.
@@ -38,7 +39,7 @@ The server comes in a later phase and works with this browser side. See the
 | --- | --- | --- |
 | Format | Manifest and entry types, shape checks, address normalization | Nothing |
 | Renderer | Turning untrusted Markdown and JSON into safe page elements | Format |
-| Browser runtime | Loading the manifest and content, routing under the runtime addresses, listings, sidebar, links, not-found and error views | Format, Renderer, the Docusaurus theme and router |
+| Browser runtime | Loading the manifest and content, routing under the runtime addresses, listings, links, not-found and error views | Format, Renderer, the Docusaurus theme and router |
 | Build integration | Plugin options and adding the runtime routes | Format, Docusaurus plugin interface |
 
 Dependencies point one way: Browser runtime and Build integration depend on Format; nothing depends
@@ -54,7 +55,7 @@ address, covering everything below it.
 
 **Visit.** The site loads. The runtime fetches the manifest, asking the host to confirm it is
 current. It matches the visitor's address to an entry, fetches that content file, renders it inside
-the site's layout and creates the links, listings and sidebar. Moving between pages uses the same
+the site's existing page layout and creates the links and listings. Moving between pages uses the same
 manifest without a full page load. A refresh fetches the manifest again, so a removed entry is gone.
 
 **Direct link to a new page.** No file exists at that address, so the web server sends it to the
@@ -107,8 +108,8 @@ content references stay inside the manifest's own location, and no content is ru
 
 ## Open questions
 
-- Should runtime documentation pages appear inside the site's existing documentation sidebar and
-  navbar? This version draws its own sidebar. The Journal will likely need the existing one.
+- Should runtime documentation pages appear in the site's existing documentation sidebar and
+  navbar? This version draws no sidebar.
 - Does the Journal use raw HTML, embeds, diagrams or SVG that the renderer must keep?
 - When does the Journal move? It depends on the server phase unless the brief's real 404, search,
   feed and SEO items are dropped.

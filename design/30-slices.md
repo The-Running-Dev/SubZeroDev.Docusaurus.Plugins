@@ -29,15 +29,15 @@ Acceptance:
 Out of scope: Markdown rendering, listings, styling, hosts that offer only a custom
 error page.
 
-## S3 — Pages look like pages, and bad content is harmless
+## S3 — Content takes the site's styles, and its scripts are blocked
 Status: todo
-Delivers: A visitor can read articles, documentation and standalone pages, with images, in the site's
-own look, from content held on the site or elsewhere, and content cannot run script on them.
+Delivers: A visitor can read articles, documentation and standalone pages, with images, styled by the
+site's existing styles, from content held on the site or elsewhere. Scripts in content are blocked.
 Touches: Renderer, Browser runtime, Format
 Depends on: 1
 Acceptance:
-  - S3.1 Markdown headings, lists, links, tables, code blocks and images render inside the site
-    layout, for a Markdown file and a JSON file, and heading anchors work.
+  - S3.1 Markdown headings, lists, links, tables, code blocks and images render with the site's
+    styles, for a Markdown file and a JSON file, and heading anchors work.
   - S3.2 Script tags, event handler attributes, `javascript:` links, and markup in titles and
     summaries from the sample set run nothing and add no such element or attribute.
   - S3.3 A file reference that leaves the manifest's location gives `ManifestInvalid`, as do two
@@ -47,21 +47,21 @@ Acceptance:
   - S3.6 An entry with a built page's address leaves the built page showing.
   - S3.7 After an entry and its file are removed, a reload shows the not-found view at its address.
   - S3.8 The same site works with the manifest and content served from another origin that allows it.
-Out of scope: raw HTML the Journal may need, diagrams, a content security policy.
+Out of scope: a header, masthead, sidebar or layout built by the plugin, raw HTML the Journal may
+need, diagrams, a content security policy.
 
-## S4 — Lists, tags, sidebar and curated data
+## S4 — Lists, tags and curated data
 Status: todo
-Delivers: A visitor can find new content through article lists, tag pages and a documentation
-sidebar, and a curated list changes without rebuilding.
+Delivers: A visitor can find new content through article lists and tag pages,
+and a curated list changes without rebuilding.
 Touches: Browser runtime, public hooks, sample site
 Depends on: 3
 Acceptance:
   - S4.1 With an article tagged `x` added to the manifest, it appears first by date in the article
     list and on the `x` tag page; with it removed, it is in neither after a reload.
-  - S4.2 A doc entry appears in the runtime sidebar in `sidebarPosition` order.
   - S4.3 A built React page reading `useRuntimeData('projects')` shows the changed list after the data
     file is replaced and the page reloaded.
-Out of scope: full-text search, feeds, joining the site's built sidebar.
+Out of scope: full-text search, feeds, a documentation sidebar.
 
 ## S5 — The package is released
 Status: todo
