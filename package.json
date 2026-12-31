@@ -1,5 +1,5 @@
 {
-  "name": "docusaurus-plugin-runtime-content",
+  "name": "@absolutezerodev/docusaurus-plugin-runtime-content",
   "version": "0.1.0-alpha.0",
   "description": "Docusaurus plugin for runtime content",
   "main": "dist/index.js",
