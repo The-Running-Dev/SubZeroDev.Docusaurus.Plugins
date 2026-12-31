@@ -46,6 +46,9 @@ The web server sends unknown addresses below a runtime address to that address's
 by rewrite (preferred), or by redirect to `<runtime address>/?path=<original path>`. The loader
 ignores a `path` that is not below a runtime address.
 
+The first runtime address shows the article list, with tags under `<address>/tags`. A manifest entry
+with one of those addresses wins over the list.
+
 ## Content format
 
 This is everything a tool must produce. There is no versioned schema.
@@ -97,4 +100,4 @@ blocks show as code.
 
 ## Unresolved
 
-- What the Journal needs beyond this, including its existing documentation sidebar.
+- What the Journal needs beyond this, including joining its existing documentation sidebar.

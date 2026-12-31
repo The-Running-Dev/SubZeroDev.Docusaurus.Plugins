@@ -50,18 +50,21 @@ Acceptance:
 Out of scope: a header, masthead, sidebar or layout built by the plugin, raw HTML the Journal may
 need, diagrams, a content security policy.
 
-## S4 — Lists, tags and curated data
+## S4 — Lists, tags, sidebar and curated data
 Status: todo
-Delivers: A visitor can find new content through article lists and tag pages,
-and a curated list changes without rebuilding.
+Delivers: A visitor can find new content through article lists, tag pages and a documentation
+sidebar, drawn by the theme's own components, and a curated list changes without rebuilding.
 Touches: Browser runtime, public hooks, sample site
 Depends on: 3
 Acceptance:
   - S4.1 With an article tagged `x` added to the manifest, it appears first by date in the article
     list and on the `x` tag page; with it removed, it is in neither after a reload.
+  - S4.2 A doc entry appears in the documentation sidebar in `sidebarPosition` order.
+  - S4.4 The lists, tag pages and sidebar use the theme components named in the design, with no patch
+    to Docusaurus; any that could not is recorded there.
   - S4.3 A built React page reading `useRuntimeData('projects')` shows the changed list after the data
     file is replaced and the page reloaded.
-Out of scope: full-text search, feeds, a documentation sidebar.
+Out of scope: full-text search, feeds, sidebar categories, joining the site's built sidebar.
 
 ## S5 — The package is released
 Status: todo

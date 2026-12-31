@@ -28,7 +28,7 @@ The server comes in a later phase and works with this browser side. See the
 | Page entry (in the manifest) | Identity, address, kind (article, doc, page), title, summary, date, tags, sidebar position, content file name | Outside the plugin | Browser |
 | Content file and asset | Page body, data or image | Outside the plugin | Browser |
 
-- Listings and tag pages are derived in the browser from the manifest. They are not stored.
+- Article lists, tag pages and the documentation sidebar are derived in the browser from the manifest. They are not stored.
 - The manifest is kept in memory for one page load. Nothing is stored in the browser between loads.
 - The format is described in the [contract](20-contract.md#content-format), so that any tool can
   produce it.
@@ -39,7 +39,7 @@ The server comes in a later phase and works with this browser side. See the
 | --- | --- | --- |
 | Format | Manifest and entry types, shape checks, address normalization | Nothing |
 | Renderer | Turning untrusted Markdown and JSON into safe page elements | Format |
-| Browser runtime | Loading the manifest and content, routing under the runtime addresses, listings, links, not-found and error views | Format, Renderer, the Docusaurus theme and router |
+| Browser runtime | Loading the manifest and content, routing under the runtime addresses, listings, sidebar, links, not-found and error views | Format, Renderer, the Docusaurus theme and router |
 | Build integration | Plugin options and adding the runtime routes | Format, Docusaurus plugin interface |
 
 Dependencies point one way: Browser runtime and Build integration depend on Format; nothing depends
@@ -55,7 +55,7 @@ address, covering everything below it.
 
 **Visit.** The site loads. The runtime fetches the manifest, asking the host to confirm it is
 current. It matches the visitor's address to an entry, fetches that content file, renders it inside
-the site's existing page layout and creates the links and listings. Moving between pages uses the same
+the site's existing page layout and creates the links, listings and sidebar. Moving between pages uses the same
 manifest without a full page load. A refresh fetches the manifest again, so a removed entry is gone.
 
 **Direct link to a new page.** No file exists at that address, so the web server sends it to the
@@ -68,6 +68,30 @@ unknown addresses reach the loader, so a built page wins over an entry with the 
 - **Redirect (for hosts that cannot rewrite):** the server redirects to the loader and passes the
   original path along. The loader puts that path back in the address bar. It accepts only a path
   below a runtime address.
+
+## Lists, tags and sidebar
+
+These reuse what Docusaurus's blog and docs plugins and classic theme already draw (author's choice).
+Those plugins fill them at build time, so the runtime hands the same theme components data made from
+the manifest.
+
+| Shown | Theme component | Public client export it needs |
+| --- | --- | --- |
+| Article list | `@theme/BlogListPage` | `BlogPostProvider` (used inside it) |
+| Tags and tag pages | `@theme/BlogTagsListPage`, `@theme/BlogTagsPostsPage` | `BlogPostProvider` |
+| Documentation sidebar | `@theme/DocSidebar` | `DocsSidebarProvider`, `DocSidebarItemsExpandedStateProvider` |
+
+Gaps, from reading the 3.10.2 sources and not yet run:
+
+- The components' properties are not a documented, stable interface. Only tested versions are
+  supported, and a browser test covers each one.
+- A list item expects compiled content. The runtime passes a component that shows the entry's
+  summary, with the metadata filled from the manifest.
+- The manifest has no sidebar categories, so the sidebar is one level.
+- The site needs the classic theme and the blog and docs plugins installed.
+
+If a component cannot be fed this way without patching Docusaurus, the plugin draws that one with
+the theme's smaller parts and says so.
 
 ## Distribution
 
@@ -108,8 +132,8 @@ content references stay inside the manifest's own location, and no content is ru
 
 ## Open questions
 
-- Should runtime documentation pages appear in the site's existing documentation sidebar and
-  navbar? This version draws no sidebar.
+- Should runtime documentation pages also appear in the site's built documentation sidebar and
+  navbar? This version shows them in their own sidebar.
 - Does the Journal use raw HTML, embeds, diagrams or SVG that the renderer must keep?
 - When does the Journal move? It depends on the server phase unless the brief's real 404, search,
   feed and SEO items are dropped.
