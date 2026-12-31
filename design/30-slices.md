@@ -40,8 +40,8 @@ Acceptance:
     styles, for a Markdown file and a JSON file, and heading anchors work.
   - S3.2 Script tags, event handler attributes, `javascript:` links, and markup in titles and
     summaries from the sample set run nothing and add no such element or attribute.
-  - S3.3 A file reference that leaves the manifest's location gives `ManifestInvalid`, as do two
-    entries with the same address, including with a trailing slash or other letter case.
+  - S3.3 An entry whose file reference leaves the manifest's location is left out, as is a second
+    entry with the same address, including with other letter case, or one with a trailing slash.
   - S3.4 An SVG image is not shown, and a diagram block shows as code.
   - S3.5 A visitor whose content file is missing gets one full reload, then the content or an error.
   - S3.6 An entry with a built page's address leaves the built page showing.

@@ -36,7 +36,7 @@ The web server has to send unknown addresses below each address to the page buil
 site to fetch it (CORS). The manifest format is in [the contract](design/20-contract.md).
 
 The first address shows the article list (`/content`), with all tags at `/content/tags` and one tag
-at `/content/tags/<tag>`. An `article` entry needs a `date`. A `doc` entry is shown beside a sidebar
+at `/content/tags/<tag>`. An `article` entry needs a `date`; a bad entry is skipped with a console warning. A `doc` entry is shown beside a sidebar
 of all `doc` entries, ordered by `sidebarPosition`. These are drawn by the classic theme's own
 components; the blog and docs plugins can stay off.
 

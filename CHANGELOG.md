@@ -10,4 +10,5 @@
 - Article list, tag pages and a documentation sidebar made from the manifest and drawn by the classic
   theme's components.
 - `useRuntimePages` and `useRuntimeData` for a site's own React pages, imported from `/client`.
-- An `article` entry without a readable `date` is now rejected.
+- A bad manifest entry, such as an `article` without a readable `date`, is skipped with a console
+  warning instead of rejecting the whole manifest.
