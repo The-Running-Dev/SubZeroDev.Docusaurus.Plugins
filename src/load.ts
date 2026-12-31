@@ -9,7 +9,7 @@ export type ErrorKind =
   | 'PageNotFound';
 
 export type Page =
-  | { status: 'ready'; title: string; body: string }
+  | { status: 'ready'; title: string; body: string; contentUrl: string; manifestUrl: string }
   | { status: 'error'; kind: ErrorKind; message: string };
 
 let manifest: Promise<Manifest> | undefined;
@@ -58,7 +58,8 @@ export async function loadPage(manifestUrl: string, address: string): Promise<Pa
   if (!entry) return { status: 'error', kind: 'PageNotFound', message: 'No entry matches.' };
 
   try {
-    const response = await fetch(fileUrl(entry.file, manifestUrl), { cache: 'no-cache' });
+    const contentUrl = fileUrl(entry.file, manifestUrl);
+    const response = await fetch(contentUrl, { cache: 'no-cache' });
     if (!response.ok) {
       const gone = response.status === 404 || response.status === 410;
       return failed(
@@ -66,7 +67,8 @@ export async function loadPage(manifestUrl: string, address: string): Promise<Pa
         new Error(`The content request answered ${response.status}.`),
       );
     }
-    return { status: 'ready', title: entry.title, body: pageBody(await response.text(), entry.format) };
+    const body = pageBody(await response.text(), entry.format);
+    return { status: 'ready', title: entry.title, body, contentUrl, manifestUrl };
   } catch (error) {
     return failed('ContentUnavailable', error);
   }

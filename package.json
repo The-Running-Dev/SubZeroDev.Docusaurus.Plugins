@@ -56,5 +56,13 @@
     "@docusaurus/core": "~3.10.2",
     "@docusaurus/theme-classic": "~3.10.2",
     "react": "^19.0.0"
+  },
+  "dependencies": {
+    "react-markdown": "^10.1.0",
+    "rehype-slug": "^6.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.6"
   }
 }

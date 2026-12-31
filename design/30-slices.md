@@ -30,7 +30,7 @@ Out of scope: Markdown rendering, listings, styling, hosts that offer only a cus
 error page.
 
 ## S3 — Content takes the site's styles, and its scripts are blocked
-Status: todo
+Status: done
 Delivers: A visitor can read articles, documentation and standalone pages, with images, styled by the
 site's existing styles, from content held on the site or elsewhere. Scripts in content are blocked.
 Touches: Renderer, Browser runtime, Format

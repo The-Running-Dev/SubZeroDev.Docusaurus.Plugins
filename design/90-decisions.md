@@ -66,5 +66,14 @@ Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldes
 - **Chosen:** delete them; a visitor who misses a file reloads the page.
 - **Rejected:** keeping old files for a while, which would keep serving removed content.
 
+## 2026-12-31 — S3: Markdown is drawn with react-markdown and the theme's elements
+
+- **Context:** downloaded Markdown needs the site's styles and must run nothing.
+- **Chosen:** `react-markdown` with tables and the other GitHub additions, raw HTML skipped, and the
+  theme's own MDX elements. Images may also be full `http` or `https` addresses elsewhere. Front
+  matter is hidden, and a body that starts with `#` gets no second title.
+- **Rejected:** MDX in the browser (runs code); converting to HTML and cleaning it (more to get
+  wrong than never making the elements).
+
 ## Open
 <Questions still undecided. A *todo* noticed while building is a GitHub issue, not an entry here.>
