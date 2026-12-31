@@ -1,23 +1,17 @@
 # SubZeroDev.Docusaurus.Plugins
 
-Brief description of what this project does and its main purpose.
+A Docusaurus plugin for runtime content. Early development: nothing is published yet.
 
 ## Prerequisites
 
-- [List required tools, frameworks, and versions]
+- Node.js 22.13 or later (or 24+) and npm
 
 ## Local Setup
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/The-Running-Dev/SubZeroDev.Docusaurus.Plugins.git
    cd SubZeroDev.Docusaurus.Plugins
-   ```
-
-2. **Configure environment**
-   ```bash
-   cp .env.example .env
-   # Edit .env and add your configuration
    ```
 
 <!-- BEGIN project-commands -->
@@ -73,4 +67,4 @@ See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for AI assistant guideline
 
 ## License
 
-[Add license information]
+[MIT](LICENSE)

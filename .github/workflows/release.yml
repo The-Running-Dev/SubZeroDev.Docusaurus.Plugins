@@ -1,0 +1,40 @@
+name: Release
+
+# Publishes the package to npm when a version tag is pushed, e.g. v0.1.0-alpha.1.
+#
+# Publishing uses npm trusted publishing: no token is stored. The npm package names this repository,
+# release.yml and the `release` environment as its trusted publisher. The environment requires a
+# reviewer's approval before the job runs. Pre-releases go to the `next` dist-tag.
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm ci
+      - name: Give the package the tag's version
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+      - run: npm run build
+      - run: npm run lint
+      - run: npm test
+      - name: Publish to npm
+        run: |
+          case "$GITHUB_REF_NAME" in *-*) dist_tag=next ;; *) dist_tag=latest ;; esac
+          npm publish --access public --tag "$dist_tag"

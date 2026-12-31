@@ -1,7 +1,7 @@
 {
-  "name": "subzerodev-docusaurus-plugins",
-  "version": "0.1.0",
-  "description": "SubZeroDev.Docusaurus.Plugins",
+  "name": "docusaurus-plugin-runtime-content",
+  "version": "0.1.0-alpha.0",
+  "description": "Docusaurus plugin for runtime content",
   "main": "dist/index.js",
   "type": "module",
   "engines": {
@@ -15,10 +15,11 @@
     "dev": "tsx watch src/index.ts"
   },
   "keywords": [
-    "project",
+    "docusaurus",
+    "docusaurus-plugin",
     "typescript"
   ],
-  "author": "",
+  "author": "Ben Richards",
   "license": "MIT",
   "dependencies": {},
   "devDependencies": {
@@ -30,5 +31,15 @@
     "typescript-eslint": "^8.0.0",
     "prettier": "^3.0.0",
     "tsx": "^4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/The-Running-Dev/SubZeroDev.Docusaurus.Plugins.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }
