@@ -41,6 +41,8 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   sitemap and MCP content bundle all reflect it, without a rebuild.
 - A published article returns HTTP 200 with its title, canonical URL, metadata and readable body
   without JavaScript. An unknown or removed path returns a real 404.
+- The plugin's documentation states what a developer's host must run to serve a newly published page
+  that way, and the runnable example includes it.
 - A broken or interrupted publication leaves the previous content live, and an earlier content
   snapshot can be restored.
 - The Journal works at its original URLs on the VPS with what it has today, including clean mode,
@@ -83,3 +85,4 @@ Maintained.
 - Open: how long to observe the VPS before the GitHub Pages fallback is removed. The handoff
   suggests 48 to 72 hours with at least one real publication.
 - Open: whether the plugin also goes to GitHub Packages, or only to npmjs.com.
+- Open: whether static-only hosting, such as GitHub Pages, is supported for third-party sites.
