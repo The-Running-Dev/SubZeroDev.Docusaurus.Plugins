@@ -65,6 +65,7 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   rehearsed, before the production domain moves.
 - A checklist is written from the live site before building starts, and the domain moves only when
   every item on it passes.
+- The Journal's published content is backed up.
 - The production cutover happens only after my explicit go-ahead.
 - Once the new server is live, the Journal's GitHub Pages publishing is removed, as part of the move.
 - The plugin has a public release with documentation, a runnable neutral example, and a draft
@@ -86,6 +87,7 @@ Plan: [05-first-proof-plan.md](05-first-proof-plan.md).
 - The Journal had 335 public articles and 6 documentation pages on 2026-12-30, all Markdown.
 - The Journal's article source, authoring history and validation stay as they are at first.
 - Production is my VPS, using my existing infrastructure and deployment conventions.
+- Alerts come from my existing VPS setup. This work does not build them.
 - The live site and its current publishing keep working until cutover. After cutover the Journal is
   not published from GitHub Pages, and GitHub Pages is not a fallback.
 - Secrets and private infrastructure details stay out of this repository, its fixtures, build logs
