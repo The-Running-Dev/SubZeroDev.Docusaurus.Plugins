@@ -60,6 +60,7 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - Parity is measured against a freshly captured baseline of the live site, and rollback has been
   rehearsed, before the production domain moves.
 - The production cutover happens only after my explicit go-ahead.
+- Once the new server is live, the Journal's GitHub Pages publishing is removed, as part of the move.
 - The plugin has a public release with documentation, a runnable neutral example, and a draft
   write-up for the Docusaurus community that I submit myself.
 - If any of these is not met, the work is not reported as done and the domain is not cut over.
