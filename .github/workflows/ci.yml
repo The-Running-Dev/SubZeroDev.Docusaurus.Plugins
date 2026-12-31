@@ -14,5 +14,5 @@ jobs:
       contents: read
     with:
       node-versions: '["22","24"]'
-      scripts: build lint test
+      scripts: build lint test test:e2e
       cache: npm

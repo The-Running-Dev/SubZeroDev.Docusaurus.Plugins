@@ -4,6 +4,14 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldest word for word into `design/decisions/` and lists every entry in an `## Index` here; `--show "<words>"` prints an archived one.
 
+## 2026-12-31 — S1: the redirect's `path` is everything after `?path=`
+
+- **Context:** the contract gives the redirect form but not how a path holding `&` or `+` is read,
+  and a stock web server does not encode it.
+- **Chosen:** the loader reads the rest of the query as the path and decodes it once. It accepts only
+  a path below a runtime address, after dot segments are resolved.
+- **Rejected:** standard query parsing, which would cut such a path at `&` and turn `+` into a space.
+
 ## 2026-12-31 — The plugin only reads; publishing is outside it
 
 - **Context:** the first design put a publisher command in the package. Replaces the publisher parts

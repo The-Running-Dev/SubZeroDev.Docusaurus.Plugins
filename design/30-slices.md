@@ -5,7 +5,7 @@ server phase has no slices yet. S2 was publishing, which is outside the plugin; 
 number is not reused.
 
 ## S1 — A new page opens by direct link on a static host
-Status: todo
+Status: done
 Delivers: A site author can add a page to the content list of an already built site and a visitor can
 open it, by its link or from inside the site, without the site being rebuilt.
 Touches: Build integration, Browser runtime, Format; a sample site and its web server settings

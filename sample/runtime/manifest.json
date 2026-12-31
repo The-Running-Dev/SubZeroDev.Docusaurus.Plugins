@@ -1,0 +1,12 @@
+{
+  "pages": [
+    {
+      "id": "never-seen-before",
+      "address": "/content/never-seen-before",
+      "kind": "page",
+      "format": "markdown",
+      "file": "never-seen-before.md",
+      "title": "Never seen before"
+    }
+  ]
+}
