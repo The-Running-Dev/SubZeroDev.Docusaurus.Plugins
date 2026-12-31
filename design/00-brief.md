@@ -56,7 +56,9 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 A routing proof in a minimal sample site: build once, then publish an article with a never-before-seen
 slug as data only. It loads by direct URL and by in-app navigation, an unknown path returns 404, and
 the built bundles, route table and process start time are unchanged. Updating and deleting work too.
-The chosen routing mechanism is recorded as a decision before features are added.
+The new article's title and body are readable without JavaScript, provided by server-side rendering.
+The chosen routing and rendering mechanism is recorded as a decision before features are added.
+Plan: [05-first-proof-plan.md](05-first-proof-plan.md).
 
 ## Environment
 - TypeScript and React plugin, published to npm as
