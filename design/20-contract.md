@@ -89,6 +89,7 @@ export interface PageEntry {
 | `ManifestUnavailable` | Fetch fails | Error view on runtime pages | Visitor retries |
 | `ManifestInvalid` | Shape, address or reference check fails | Error view; nothing from it is shown | After the manifest is fixed |
 | `ContentMissing` | A referenced file is not found | One full reload, then error view | Automatic once |
+| `ContentUnavailable` | A referenced file cannot be fetched for another reason | Error view | Visitor retries |
 | `PageNotFound` | No entry matches | Not-found view | No |
 
 `RuntimeContentError` is the union of these.

@@ -1,0 +1,16 @@
+# Run `npm run build:sample` first. Rewrite: http://localhost:8080  Redirect: http://localhost:8081
+services:
+  rewrite:
+    image: nginx:1.29-alpine
+    ports: ['127.0.0.1:8080:80']
+    volumes:
+      - ./build:/usr/share/nginx/html:ro
+      - ./runtime:/usr/share/nginx/runtime:ro
+      - ./server/rewrite.conf:/etc/nginx/conf.d/default.conf:ro
+  redirect:
+    image: nginx:1.29-alpine
+    ports: ['127.0.0.1:8081:80']
+    volumes:
+      - ./build:/usr/share/nginx/html:ro
+      - ./runtime:/usr/share/nginx/runtime:ro
+      - ./server/redirect.conf:/etc/nginx/conf.d/default.conf:ro
