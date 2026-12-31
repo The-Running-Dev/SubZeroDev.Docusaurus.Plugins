@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   ci:
-    uses: The-Running-Dev/GitHub-ActionTemplates/.github/workflows/node-ci.yml@v1
+    uses: The-Running-Dev/GitHub-ActionTemplates/.github/workflows/node-ci.yml@v2
     permissions:
       contents: read
     with:
