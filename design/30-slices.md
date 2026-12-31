@@ -1,7 +1,8 @@
 # Slices — browser-only first version
 
 Built from [10-design.md](10-design.md) and [20-contract.md](20-contract.md), in order. The later
-server phase has no slices yet.
+server phase has no slices yet. S2 was publishing, which is outside the plugin; it is removed and its
+number is not reused.
 
 ## S1 — A new page opens by direct link on a static host
 Status: todo
@@ -25,71 +26,54 @@ Acceptance:
     same page shows and the address bar reads `/content/never-seen-before`. A `path` outside
     `/content` is ignored.
   - S1.8 An address that has a built file is served that file, not the loader.
-Out of scope: Markdown rendering, the publisher, listings, styling, hosts that offer only a custom
+Out of scope: Markdown rendering, listings, styling, hosts that offer only a custom
 error page.
 
-## S2 — Publish with one command
-Status: todo
-Delivers: A site author can keep content in a folder and publish additions, changes and deletions
-with one command.
-Touches: Publisher, Format, Build integration (built address list), Browser runtime (missing file)
-Depends on: 1
-Acceptance:
-  - S2.1 `publish` on a folder with one new, one changed and one deleted page reports them in `added`,
-    `changed` and `removed`, raises `publication` by one, and the running site shows the result.
-  - S2.2 Content files are named from a hash of their bytes, and unreferenced ones are deleted after
-    the manifest is replaced.
-  - S2.3 Stopping the command before the manifest is replaced leaves the previous pages working.
-  - S2.4 An address that duplicates another or a built one, including with a trailing slash or other
-    letter case, is refused with `AddressConflict` and nothing changes.
-  - S2.5 A second publisher running at once, or a manifest the publisher did not write last, is refused
-    with `StalePublication`.
-  - S2.6 A visitor whose content file has gone gets one full reload, then the new content or an error.
-  - S2.7 No publisher state is written inside the publish folder.
-Out of scope: uploading to a host, restore, any editorial rule.
-
-## S3 — Pages look like pages, and hostile content is harmless
+## S3 — Pages look like pages, and bad content is harmless
 Status: todo
 Delivers: A visitor can read articles, documentation and standalone pages, with images, in the site's
-own look, and content cannot run script on them.
-Touches: Renderer, Browser runtime, Publisher (assets, reference checks)
-Depends on: 2
+own look, from content held on the site or elsewhere, and content cannot run script on them.
+Touches: Renderer, Browser runtime, Format
+Depends on: 1
 Acceptance:
   - S3.1 Markdown headings, lists, links, tables, code blocks and images render inside the site
-    layout, for a Markdown source and a JSON source, and heading anchors work.
+    layout, for a Markdown file and a JSON file, and heading anchors work.
   - S3.2 Script tags, event handler attributes, `javascript:` links, and markup in titles and
     summaries from the sample set run nothing and add no such element or attribute.
-  - S3.3 A file reference that leaves the manifest's location is refused by the publisher and by the
-    browser (`ManifestInvalid`).
-  - S3.4 SVG assets are refused by the publisher, and a diagram block shows as code.
+  - S3.3 A file reference that leaves the manifest's location gives `ManifestInvalid`, as do two
+    entries with the same address, including with a trailing slash or other letter case.
+  - S3.4 An SVG image is not shown, and a diagram block shows as code.
+  - S3.5 A visitor whose content file is missing gets one full reload, then the content or an error.
+  - S3.6 An entry with a built page's address leaves the built page showing.
+  - S3.7 After an entry and its file are removed, a reload shows the not-found view at its address.
+  - S3.8 The same site works with the manifest and content served from another origin that allows it.
 Out of scope: raw HTML the Journal may need, diagrams, a content security policy.
 
 ## S4 — Lists, tags, sidebar and curated data
 Status: todo
-Delivers: A visitor can find newly published content through article lists, tag pages and a
-documentation sidebar, and the author can change a curated list without rebuilding.
-Touches: Browser runtime, public hooks, Publisher (data files), sample site
+Delivers: A visitor can find new content through article lists, tag pages and a documentation
+sidebar, and a curated list changes without rebuilding.
+Touches: Browser runtime, public hooks, sample site
 Depends on: 3
 Acceptance:
-  - S4.1 After publishing an article with tag `x`, it appears first by date in the article list and on
-    the `x` tag page; after deleting it, it is in neither.
-  - S4.2 A published doc page appears in the runtime sidebar in `sidebarPosition` order.
-  - S4.3 A built React page reading `useRuntimeData('projects')` shows a changed list after publishing.
+  - S4.1 With an article tagged `x` added to the manifest, it appears first by date in the article
+    list and on the `x` tag page; with it removed, it is in neither after a reload.
+  - S4.2 A doc entry appears in the runtime sidebar in `sidebarPosition` order.
+  - S4.3 A built React page reading `useRuntimeData('projects')` shows the changed list after the data
+    file is replaced and the page reloaded.
 Out of scope: full-text search, feeds, joining the site's built sidebar.
 
-## S5 — Removal stays removed, and the package is released
+## S5 — The package is released
 Status: todo
-Delivers: A developer can install the package from npm, follow the documentation on their own site,
-and restore an earlier publication or release the site without losing or reviving content.
-Touches: Publisher (`restore`, `check-release`), sample site, documentation, release workflow
+Delivers: A developer can install the package from npm and follow the documentation to show content
+on their own site from a manifest URL.
+Touches: Documentation, sample site, release workflow
 Depends on: 4
 Acceptance:
-  - S5.1 Publish A and B, delete A, restore the first snapshot: B is back, A is absent. Publishing with
-    `republish` naming A brings it back.
-  - S5.2 `check-release` fails and names the page when a build takes a published address.
-  - S5.3 Rebuilding the sample site leaves published content in place and rendering.
-  - S5.4 A clean Docusaurus 3.10.2 site that installs the packed package and follows the README
-    publishes a new page without a rebuild; the README states the host requirements and tested
-    version.
+  - S5.3 Rebuilding the sample site leaves its runtime content rendering.
+  - S5.4 A clean Docusaurus 3.10.2 site that installs the packed package and follows the README shows
+    a page added at its manifest URL without a rebuild.
   - S5.5 The npm package is published, and a draft community write-up is in the repository.
+  - S5.6 The README states the host requirements, the tested version and the content format, with an
+    example manifest that the plugin accepts.
 Out of scope: GitHub Packages, the server phase, the Journal.

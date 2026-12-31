@@ -4,6 +4,14 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldest word for word into `design/decisions/` and lists every entry in an `## Index` here; `--show "<words>"` prints an archived one.
 
+## 2026-12-31 — The plugin only reads; publishing is outside it
+
+- **Context:** the first design put a publisher command in the package. Replaces the publisher parts
+  of the entries below and the one-file-per-page source layout.
+- **Chosen:** the plugin reads a manifest URL and shows what is there; something external writes it.
+  The author's choice.
+- **Rejected:** a publish, restore and release-check command in the plugin.
+
 ## 2026-12-31 — The web server sends unknown addresses to a content loader route
 
 - **Context:** a direct link to a new page has no file. Replaces the general "fallback page" wording

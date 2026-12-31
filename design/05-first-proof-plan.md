@@ -1,7 +1,7 @@
 # First proof plan
 
 A short plan for the first proof only. It is not the design (`10-design.md`) or the slice plan
-(`30-slices.md`, not written yet). It covers the browser-only first version.
+([30-slices.md](30-slices.md)). It covers the browser-only first version.
 
 ## Proposed steps (inferred, open to change at design)
 
