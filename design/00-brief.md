@@ -34,6 +34,23 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - Editorial checks, such as holding back drafts. They happen before content reaches the plugin, and
   each site does its own.
 
+## Phases
+The definition of done below is for the whole programme.
+
+**First version: browser only.** No server program. The browser reads a public manifest, loads the
+pages and creates their links. It is proven on a sample site. Search engines and link previews do
+not matter yet.
+
+**Later phase: a server, working with the browser side.** These wait for it:
+- a real 404 for an unknown or removed path, and HTTP 200 for a new page opened directly;
+- search, RSS, Atom, sitemap and the MCP content bundle reflecting publications, including the parts
+  of the coherence and removal items that name them;
+- redirects and a private manifest;
+- moving the Journal, which depends on the items above.
+
+In the first version a static host must answer unknown addresses with the site's fallback page
+(`404.html` or a single-page rewrite), so that a direct link to a new page loads.
+
 ## Definition of done
 - A developer can install the public plugin from npm into a clean site and publish a new page
   without rebuilding that site.
@@ -101,7 +118,8 @@ Scenarios for testing these later: [07-acceptance-scenarios.md](07-acceptance-sc
 
 ## Narrowest useful version
 A routing proof in a minimal sample site: build once, then publish an article with a never-before-seen
-slug as data only. It loads by direct URL and by in-app navigation, an unknown path returns 404, and
+slug as data only. It loads by direct URL and by in-app navigation, an unknown path shows the
+not-found page, and
 the built bundles, route table and process start time are unchanged. Updating and deleting work too.
 The proof then covers one documentation page, including its sidebar entry, and one JSON page, next to
 an ordinary built page, in a production build of a real Docusaurus site: direct loading, navigation
@@ -134,7 +152,8 @@ Maintained.
   with a clear message.
 - There is no rollback of the move to the VPS at this point, so none is rehearsed.
 - Deferred: the plugin also goes to GitHub Packages, after npmjs.com.
-- Deferred: maybe support static-only hosting, such as GitHub Pages, for third-party sites.
+- The first version runs on a static host that can serve a fallback page. Whether GitHub Pages is
+  supported and documented for third-party sites is still undecided.
 - For design: how quickly a removal must reach the site's own caches. No figure is set.
 - Open, to decide later: must a newly published page be readable without JavaScript? These depend on
   the answer: what search engines and link previews see of a new page's title, canonical URL,

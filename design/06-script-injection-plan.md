@@ -1,7 +1,8 @@
 # Script injection plan
 
 A short plan for keeping downloaded content from running script. It is not the design
-(`10-design.md`) or the slice plan (`30-slices.md`), neither of which exists yet.
+([10-design.md](10-design.md)) or the slice plan (`30-slices.md`, not written yet). Feeds, sitemap
+and MCP output come with the later server phase.
 
 ## Direction (mine)
 
