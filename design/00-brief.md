@@ -36,7 +36,9 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - A developer can install the public plugin from npm into a clean site and publish a new page
   without rebuilding that site.
 - Everything publishes without a rebuild: articles, documentation pages and standalone pages alike can
-  be added, changed and deleted.
+  be added, changed and deleted. Published content is data only (Markdown for the Journal's articles
+  and docs, JSON for other pages), shown through a content plugin with its own styling, with no
+  versioned schema and no component registry. Pages written in React or MDX still need a rebuild.
 - Publishing, updating and deleting an article leaves the application image, built assets, route
   table and container start time unchanged.
 - After a publish, update or delete on the Journal, the home and tag listings, search, RSS, Atom,
@@ -88,5 +90,3 @@ Maintained.
   suggests 48 to 72 hours with at least one real publication.
 - Open: whether the plugin also goes to GitHub Packages, or only to npmjs.com.
 - Open: whether static-only hosting, such as GitHub Pages, is supported for third-party sites.
-- Open: how pages written in React or MDX publish without a rebuild, given the non-goal against
-  running downloaded content as code.
