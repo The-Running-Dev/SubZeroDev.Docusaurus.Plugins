@@ -3,24 +3,18 @@
 A short plan for the first proof only. It is not the design (`10-design.md`) or the slice plan
 (`30-slices.md`), neither of which exists yet.
 
-## Direction (mine)
-
-A newly published page is provided by server-side rendering.
-
 ## Proposed steps (inferred, open to change at design)
 
 1. Build a minimal sample site once, then publish an article with a never-before-seen slug as data only.
-2. Serve that article as HTML rendered outside `docusaurus build`, with its title, canonical URL,
-   metadata and body in the response. An unknown path returns a real 404.
-3. Check the raw response with JavaScript disabled, then check that the page hydrates without errors
-   and that in-app navigation reaches it.
+2. Serve that article at its own URL without running `docusaurus build`. An unknown path returns a
+   real 404.
+3. Check that in-app navigation reaches it.
 4. Confirm the built bundles, route table and process start time are unchanged, and that update and
    delete behave the same way.
 5. In the same production build, with the real theme and an ordinary built page beside them, repeat
    add, update and delete for one documentation page, including its sidebar entry, and one JSON page,
-   with no rebuild or restart. Check direct loading, the raw response with JavaScript disabled, HTTP
-   status, hydration, history and anchors, and navigation both ways between these and built pages,
-   without a full page reload.
+   with no rebuild or restart. Check direct loading, HTTP status, history and anchors, and navigation
+   both ways between these and built pages, without a full page reload.
 6. Record the routing and rendering mechanism as a decision before any feature is added.
 
 The proof fails if steps 2, 3 or 5 cannot be met without a patched or forked Docusaurus core. A
@@ -38,6 +32,8 @@ The proof does not implement the Journal. Its design has to account for:
 
 ## Open
 
-- Whether HTML is rendered on each request or once at publish time.
+- Whether a new page must be readable without JavaScript (open in the brief).
+- Whether server-side rendering is used, on each request or once at publish time, or not at all (open
+  in the brief).
 - Whether it depends on private, version-specific Docusaurus APIs.
 - What a third-party developer's host must run (red team F3).

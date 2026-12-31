@@ -9,20 +9,19 @@ Something must prevent script injection when downloaded content is put into the 
 
 ## Proposed steps (inferred, open to change at design)
 
-1. Treat all downloaded content as untrusted, at the point where it is rendered, both on the server
-   and in the browser.
+1. Treat all downloaded content as untrusted, at every point where it is rendered.
 2. Clean the HTML produced from Markdown against an allowlist. Script tags, event handler
    attributes and `javascript:` links do not survive.
-3. Escape JSON values, titles, descriptions and metadata wherever they are shown: server-rendered
-   HTML and attributes, data embedded in the page, and client rendering and hydration.
+3. Escape JSON values, titles, descriptions and metadata wherever they are shown: HTML and
+   attributes, data embedded in the page, and rendering in the browser.
 4. Apply the same cleaning to the other places content goes, such as RSS, Atom and other outputs.
-5. Test with known malicious samples, and check the server response and the in-browser result.
+5. Test with known malicious samples, and check every place the result is rendered.
 6. Encode for the place a value is used: HTML, attributes, script data, URLs and XML. Check link and
    image addresses, and treat diagrams and SVG as untrusted too.
-7. Let content references, including the paths the server resolves, reach only the configured content
+7. Let content references, including paths resolved while publishing or serving, reach only the configured content
    location, and check the shape of loaded data. This needs no versioned schema.
 8. Require authorization to publish. The example has no open write endpoint and gives no
-   unrestricted access to server-side resources.
+   unrestricted access to the host's resources.
 9. Add a content security policy as a second layer where the host allows it.
 
 This is separate from the optional publish-time check for React code. That check rejects a file.
@@ -35,7 +34,7 @@ containing code examples.
 
 ## Malicious-input tests (to write with the code)
 
-Each is checked in the raw server response and in the hydrated page:
+Each is checked everywhere the content is rendered:
 
 - script tags, event handlers and `javascript:` links in Markdown;
 - markup and script-closing text in JSON values, titles, descriptions and metadata;
@@ -47,6 +46,8 @@ Each is checked in the raw server response and in the hydrated page:
 
 ## Open
 
+- Whether pages are also rendered on the server, or must be readable without JavaScript (open in the
+  brief). If so, the server response and hydration need the same tests.
 - Whether the Journal's articles use raw HTML or embeds that the allowlist must keep.
 - How far a site developer can widen the allowlist.
 - What a content security policy has to permit for Docusaurus's own inline scripts.
