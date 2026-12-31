@@ -108,9 +108,19 @@ each character, and is compared without regard to letter case.
 
 `RuntimeContentError` is the union of the first four.
 
+## Source layout
+
+- `pages/`: one file per page. A `.md` file gives its details in front matter; a `.json` file gives
+  them as fields, with its Markdown in `body`.
+- Details are the `PageEntry` fields except `format` and `file`. `id`, `address`, `kind` and `title`
+  are required.
+- `data/<name>.json`: a named data file. `assets/`: images, referred to by relative path.
+
+## Renderer allowlist
+
+Markdown elements and tables only. Raw HTML is not rendered, SVG assets are refused and diagram
+blocks show as code.
+
 ## Unresolved
 
-- The layout of the content source and how it gives each page's identity and details.
-- The JSON page body: which fields the plugin draws.
-- The renderer's allowlist, including diagrams and SVG.
-- Whether runtime pages join the existing documentation sidebar.
+- What the Journal needs beyond this, including its existing documentation sidebar.

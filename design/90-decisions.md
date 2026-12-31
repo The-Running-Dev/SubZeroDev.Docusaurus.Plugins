@@ -4,6 +4,14 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldest word for word into `design/decisions/` and lists every entry in an `## Index` here; `--show "<words>"` prints an archived one.
 
+## 2026-12-31 — Small choices for the first version
+
+- **Context:** needed to build; each is easy to change later.
+- **Chosen:** one file per page with its details inside it; JSON pages carry Markdown in `body`; no
+  raw HTML, SVG or diagrams; runtime pages have their own sidebar.
+- **Rejected:** a separate index file (two places to edit); an HTML allowlist now (nothing in the
+  sample site needs it); changing the theme's sidebar (needed only for the Journal).
+
 ## 2026-12-31 — Browser-only first version, reading a public manifest
 
 - **Context:** publishing must not rebuild the site.
