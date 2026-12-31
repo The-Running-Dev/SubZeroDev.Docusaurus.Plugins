@@ -8,6 +8,15 @@ export default function Home() {
       <main className="container margin-vert--lg">
         <h1>Built page</h1>
         <p>
+          <Link to="/content">Articles</Link>
+        </p>
+        <p>
+          <Link to="/content/docs/getting-started">Documentation</Link>
+        </p>
+        <p>
+          <Link to="/projects">Projects</Link>
+        </p>
+        <p>
           <Link to="/content/never-seen-before">A page added after the build</Link>
         </p>
         <p>

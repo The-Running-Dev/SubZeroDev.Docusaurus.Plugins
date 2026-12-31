@@ -51,7 +51,7 @@ Out of scope: a header, masthead, sidebar or layout built by the plugin, raw HTM
 need, diagrams, a content security policy.
 
 ## S4 — Lists, tags, sidebar and curated data
-Status: todo
+Status: done
 Delivers: A visitor can find new content through article lists, tag pages and a documentation
 sidebar, drawn by the theme's own components, and a curated list changes without rebuilding.
 Touches: Browser runtime, public hooks, sample site

@@ -75,5 +75,12 @@ Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldes
 - **Rejected:** MDX in the browser (runs code); converting to HTML and cleaning it (more to get
   wrong than never making the elements).
 
+## 2026-12-31 — An article needs a date
+
+- **Context:** The theme's article list draws a date for every post and fails without one.
+- **Chosen:** A manifest with an `article` entry that has no readable `date` is invalid, like other
+  shape errors.
+- **Rejected:** Showing a made-up date; drawing our own list to allow none.
+
 ## Open
 <Questions still undecided. A *todo* noticed while building is a GitHub issue, not an entry here.>

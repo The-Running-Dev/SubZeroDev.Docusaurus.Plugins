@@ -69,7 +69,7 @@ export interface PageEntry {
   file: string; // relative to the manifest URL
   title: string;
   summary?: string;
-  date?: string; // ISO 8601
+  date?: string; // ISO 8601; required for an article
   tags?: string[];
   sidebarPosition?: number;
 }

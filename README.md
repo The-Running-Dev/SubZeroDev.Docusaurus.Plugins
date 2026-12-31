@@ -1,8 +1,8 @@
 # SubZeroDev.Docusaurus.Plugins
 
 A Docusaurus plugin for runtime content: a page listed in a manifest opens on an already built site,
-without a rebuild. Early development: nothing is published yet. So far single pages work, drawn with
-the site's own styles; article lists, tags and the sidebar are still to come.
+without a rebuild. Early development: nothing is published yet. Pages, article lists, tags and a
+documentation sidebar work, drawn with the site's own styles.
 
 ## Try it
 
@@ -12,6 +12,9 @@ rewrites unknown addresses to the plugin's page) and http://localhost:8081 (it r
 ```bash
 npm start
 ```
+
+The front page links to the article list, the documentation sidebar and a built page that shows a
+curated list from `sample/runtime/data/projects.json`.
 
 Then add an entry to `sample/runtime/manifest.json` with a new Markdown file beside it, and open its
 address. No rebuild or restart is needed.
@@ -31,6 +34,20 @@ The web server has to send unknown addresses below each address to the page buil
 (`content/index.html`, or `content.html` with `trailingSlash: false`); see
 [sample/server](sample/server/). A manifest on another origin also needs that origin to allow the
 site to fetch it (CORS). The manifest format is in [the contract](design/20-contract.md).
+
+The first address shows the article list (`/content`), with all tags at `/content/tags` and one tag
+at `/content/tags/<tag>`. An `article` entry needs a `date`. A `doc` entry is shown beside a sidebar
+of all `doc` entries, ordered by `sidebarPosition`. These are drawn by the classic theme's own
+components; the blog and docs plugins can stay off.
+
+A built React page reads the manifest and its data files with two hooks:
+
+```js
+import { useRuntimeData, useRuntimePages } from '@absolutezerodev/docusaurus-plugin-runtime-content/client';
+
+const projects = useRuntimeData('projects'); // { status, value | error }
+const articles = useRuntimePages({ kind: 'article', tag: 'news' });
+```
 
 Content is Markdown, in its own file or in the `body` of a JSON file. A page takes its title from the
 manifest unless the Markdown starts with its own `#` heading. Raw HTML is left out, links keep only

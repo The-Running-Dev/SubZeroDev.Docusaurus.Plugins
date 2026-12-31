@@ -6,28 +6,13 @@ import Layout from '@theme/Layout';
 import NotFoundContent from '@theme/NotFound/Content';
 import { redirectedPath, siteRelative } from '../../address.js';
 import { forgetManifest, loadPage, type Page } from '../../load.js';
+import { ArticleList, DocLayout, TagList, TagPage } from '../../lists.js';
+import { manifestLocation, reloadOnce } from '../../browser.js';
 import { ContentBoundary, Markdown } from '../../markdown.js';
 import { hasTitle } from '../../title.js';
 import { pluginName, type RuntimeContentOptions } from '../../options.js';
 
 type State = Page | { status: 'loading' };
-
-/** Reloads once when a listed file is gone, in case the manifest has since changed. */
-function reloadOnce(address: string, result: Page): boolean {
-  const key = `${pluginName}:reloaded:${address}`;
-  try {
-    if (result.status === 'error' && result.kind === 'ContentMissing') {
-      if (sessionStorage.getItem(key)) return false;
-      sessionStorage.setItem(key, 'yes');
-      window.location.reload();
-      return true;
-    }
-    sessionStorage.removeItem(key);
-  } catch {
-    // Without session storage there is no way to reload only once, so do not reload.
-  }
-  return false;
-}
 
 export default function RuntimeContentPage(): React.ReactNode {
   const { siteConfig } = useDocusaurusContext();
@@ -45,8 +30,8 @@ export default function RuntimeContentPage(): React.ReactNode {
     }
     let current = true;
     const address = siteRelative(pathname, siteConfig.baseUrl) ?? pathname;
-    const url = new URL(manifestUrl, new URL(siteConfig.baseUrl, window.location.origin)).href;
-    loadPage(url, address).then((result) => {
+    const url = manifestLocation(manifestUrl, siteConfig.baseUrl);
+    loadPage(url, address, addresses[0]!).then((result) => {
       if (current && !reloadOnce(address, result)) setLoaded({ pathname, state: result });
     });
     return () => {
@@ -76,22 +61,35 @@ export default function RuntimeContentPage(): React.ReactNode {
     );
   }
 
+  if (state.status === 'ready' && state.view !== 'page') {
+    const root = siteConfig.baseUrl.replace(/\/$/, '') + addresses[0]!;
+    if (state.view === 'list') return <ArticleList root={root} articles={state.articles} />;
+    if (state.view === 'tags') return <TagList root={root} tags={state.tags} />;
+    return <TagPage root={root} tag={state.tag} articles={state.articles} />;
+  }
+
+  const article = state.status === 'ready' && (
+    <article className="markdown">
+      {!hasTitle(state.body) && <h1>{state.title}</h1>}
+      <ContentBoundary key={`${state.contentUrl}\n${state.body}`}>
+        <Markdown body={state.body} contentUrl={state.contentUrl} manifestUrl={state.manifestUrl} />
+      </ContentBoundary>
+    </article>
+  );
+
+  if (state.status === 'ready' && state.sidebar) {
+    return (
+      <Layout title={state.title}>
+        <DocLayout entries={state.sidebar}>{article}</DocLayout>
+      </Layout>
+    );
+  }
+
   return (
     <Layout title={state.status === 'ready' ? state.title : undefined}>
       <main className="container margin-vert--lg">
         {state.status === 'loading' && <p>Loading…</p>}
-        {state.status === 'ready' && (
-          <article className="markdown">
-            {!hasTitle(state.body) && <h1>{state.title}</h1>}
-            <ContentBoundary key={`${state.contentUrl}\n${state.body}`}>
-              <Markdown
-                body={state.body}
-                contentUrl={state.contentUrl}
-                manifestUrl={state.manifestUrl}
-              />
-            </ContentBoundary>
-          </article>
-        )}
+        {article}
         {state.status === 'error' && (
           <div role="alert">
             <h1>This content could not be loaded</h1>

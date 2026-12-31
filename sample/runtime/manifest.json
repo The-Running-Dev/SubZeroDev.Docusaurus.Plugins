@@ -15,6 +15,54 @@
       "format": "json",
       "file": "from-json.json",
       "title": "From JSON"
+    },
+    {
+      "id": "first-article",
+      "address": "/content/first-article",
+      "kind": "article",
+      "format": "markdown",
+      "file": "first-article.md",
+      "title": "The first article",
+      "date": "2026-12-01",
+      "tags": [
+        "news"
+      ],
+      "summary": "Added without a rebuild."
+    },
+    {
+      "id": "second-article",
+      "address": "/content/second-article",
+      "kind": "article",
+      "format": "markdown",
+      "file": "second-article.md",
+      "title": "The second article",
+      "date": "2026-12-20",
+      "tags": [
+        "news",
+        "plugins"
+      ],
+      "summary": "Newer, so it comes first."
+    },
+    {
+      "id": "next-steps",
+      "address": "/content/docs/next-steps",
+      "kind": "doc",
+      "format": "markdown",
+      "file": "next-steps.md",
+      "title": "Next steps",
+      "sidebarPosition": 2
+    },
+    {
+      "id": "getting-started",
+      "address": "/content/docs/getting-started",
+      "kind": "doc",
+      "format": "markdown",
+      "file": "getting-started.md",
+      "title": "Getting started",
+      "sidebarPosition": 1
     }
-  ]
+  ],
+  "data": {
+    "projects": "data/projects.json"
+  }
 }

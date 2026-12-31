@@ -25,6 +25,8 @@ describe('manifest', () => {
       { pages: [{ ...page, address: '/content/a/' }] },
       { pages: [page, { ...page, id: 'b', address: '/Content/A' }] },
       { pages: [], data: { list: '../list.json' } },
+      { pages: [{ ...page, kind: 'article' }] },
+      { pages: [{ ...page, kind: 'article', date: 'soon' }] },
     ]) {
       assert.throws(() => parseManifest(value, manifestUrl), ManifestInvalid);
     }
@@ -32,7 +34,14 @@ describe('manifest', () => {
 
   test('keeps file references inside its own location', () => {
     assert.equal(fileUrl('pages/a.md', manifestUrl), 'https://content.example/site/pages/a.md');
-    for (const file of ['/a.md', '../a.md', 'https://other.example/a.md', '//other.example/a.md', '..%2Fa.md', '..%5ca.md']) {
+    for (const file of [
+      '/a.md',
+      '../a.md',
+      'https://other.example/a.md',
+      '//other.example/a.md',
+      '..%2Fa.md',
+      '..%5ca.md',
+    ]) {
       assert.throws(() => fileUrl(file, manifestUrl), ManifestInvalid);
     }
   });

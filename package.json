@@ -4,6 +4,16 @@
   "description": "Docusaurus plugin for runtime content",
   "main": "dist/index.js",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/hooks.d.ts",
+      "default": "./dist/hooks.js"
+    }
+  },
   "engines": {
     "node": "^22.13.0 || >=24.0.0"
   },
@@ -26,6 +36,7 @@
   "devDependencies": {
     "@docusaurus/core": "^3.10.2",
     "@docusaurus/module-type-aliases": "^3.10.2",
+    "@docusaurus/plugin-content-docs": "^3.10.2",
     "@docusaurus/preset-classic": "^3.10.2",
     "@docusaurus/theme-classic": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
@@ -54,6 +65,7 @@
   },
   "peerDependencies": {
     "@docusaurus/core": "~3.10.2",
+    "@docusaurus/plugin-content-docs": "~3.10.2",
     "@docusaurus/theme-classic": "~3.10.2",
     "react": "^19.0.0"
   },

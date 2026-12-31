@@ -31,7 +31,13 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 
 /** Resolves a manifest's file reference, which must stay inside the manifest's location. */
 export function fileUrl(file: unknown, manifestUrl: string): string {
-  if (!isText(file) || file.startsWith('/') || file.includes('\\') || /%2f|%5c/i.test(file) || /^[a-z][a-z0-9+.-]*:/i.test(file)) {
+  if (
+    !isText(file) ||
+    file.startsWith('/') ||
+    file.includes('\\') ||
+    /%2f|%5c/i.test(file) ||
+    /^[a-z][a-z0-9+.-]*:/i.test(file)
+  ) {
     throw new ManifestInvalid(`"${String(file)}" is not a relative file reference.`);
   }
   const folder = new URL('.', manifestUrl).href;
@@ -61,6 +67,9 @@ export function parseManifest(value: unknown, manifestUrl: string): Manifest {
     for (const name of ['summary', 'date'] as const) {
       if (entry[name] !== undefined && typeof entry[name] !== 'string') fail(`has a bad "${name}"`);
     }
+    if (entry.kind === 'article' && Number.isNaN(Date.parse((entry.date as string) ?? ''))) {
+      fail('is an article without a readable "date"');
+    }
     const tags = entry.tags;
     if (tags !== undefined && !(Array.isArray(tags) && tags.every(isText))) fail('has bad "tags"');
     if (entry.sidebarPosition !== undefined && typeof entry.sidebarPosition !== 'number') {
@@ -72,7 +81,8 @@ export function parseManifest(value: unknown, manifestUrl: string): Manifest {
     addresses.add(key);
   }
   if (value.data !== undefined) {
-    if (!isObject(value.data)) throw new ManifestInvalid('The manifest\'s "data" is not an object.');
+    if (!isObject(value.data))
+      throw new ManifestInvalid('The manifest\'s "data" is not an object.');
     for (const file of Object.values(value.data)) fileUrl(file, manifestUrl);
   }
   return value as unknown as Manifest;
