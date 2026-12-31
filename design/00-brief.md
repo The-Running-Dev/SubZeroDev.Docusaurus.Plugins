@@ -62,8 +62,8 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   snapshot can be restored.
 - The Journal works at its original URLs on the VPS with what it has today, including clean mode,
   search, complete RSS and Atom feeds, sitemap, SEO, redirects and the read-only MCP content bundle.
-- Parity is measured against a freshly captured baseline of the live site, and rollback has been
-  rehearsed, before the production domain moves.
+- Parity is measured against a freshly captured baseline of the live site before the production
+  domain moves.
 - A checklist is written from the live site before building starts, and the domain moves only when
   every item on it passes.
 - The Journal's published content is backed up.
@@ -105,6 +105,6 @@ Maintained.
 - Assumed: a separate content repository is a later follow-up, not part of this work.
 - Optional safeguard, not required: the publisher rejects a Markdown file that contains React code,
   with a clear message.
-- Open: what the rehearsed rollback goes back to, now that GitHub Pages is not a fallback.
-- Open: whether the plugin also goes to GitHub Packages, or only to npmjs.com.
-- Open: whether static-only hosting, such as GitHub Pages, is supported for third-party sites.
+- There is no rollback of the move to the VPS at this point, so none is rehearsed.
+- Deferred: the plugin also goes to GitHub Packages, after npmjs.com.
+- Deferred: maybe support static-only hosting, such as GitHub Pages, for third-party sites.
