@@ -222,6 +222,18 @@ for (const variant of ['rewrite', 'redirect']) {
       assert.equal(await page.evaluate('window.ran'), undefined);
     });
 
+    test('a link the router cannot read and content too deep to draw do not crash the page', async () => {
+      writeFileSync(join(runtime, 'odd.md'), 'Before [broken](Caf%E9) after.');
+      manifest(JSON.stringify({ pages: [{ ...entry, file: 'odd.md' }] }));
+      await page.goto(`${origin}/content/never-seen-before`);
+      await page.getByText('Before broken after.').waitFor();
+
+      writeFileSync(join(runtime, 'odd.md'), `${'> '.repeat(5000)}x`);
+      await page.reload();
+      await page.getByText('This content cannot be shown.').waitFor();
+      await heading(entry.title);
+    });
+
     test('a missing content file reloads once and then shows an error', async () => {
       manifest(JSON.stringify({ pages: [{ ...entry, file: 'gone.md' }] }));
       let loads = 0;

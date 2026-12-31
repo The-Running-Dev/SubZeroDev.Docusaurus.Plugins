@@ -6,7 +6,8 @@ import Layout from '@theme/Layout';
 import NotFoundContent from '@theme/NotFound/Content';
 import { redirectedPath, siteRelative } from '../../address.js';
 import { forgetManifest, loadPage, type Page } from '../../load.js';
-import { hasTitle, Markdown } from '../../markdown.js';
+import { ContentBoundary, Markdown } from '../../markdown.js';
+import { hasTitle } from '../../title.js';
 import { pluginName, type RuntimeContentOptions } from '../../options.js';
 
 type State = Page | { status: 'loading' };
@@ -82,11 +83,13 @@ export default function RuntimeContentPage(): React.ReactNode {
         {state.status === 'ready' && (
           <article className="markdown">
             {!hasTitle(state.body) && <h1>{state.title}</h1>}
-            <Markdown
-              body={state.body}
-              contentUrl={state.contentUrl}
-              manifestUrl={state.manifestUrl}
-            />
+            <ContentBoundary key={`${state.contentUrl}\n${state.body}`}>
+              <Markdown
+                body={state.body}
+                contentUrl={state.contentUrl}
+                manifestUrl={state.manifestUrl}
+              />
+            </ContentBoundary>
           </article>
         )}
         {state.status === 'error' && (

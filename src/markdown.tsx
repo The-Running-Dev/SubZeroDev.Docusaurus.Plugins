@@ -1,4 +1,4 @@
-import React, { type ComponentType } from 'react';
+import React, { Component, type ComponentType, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import rehypeSlug from 'rehype-slug';
 import remarkFrontmatter from 'remark-frontmatter';
@@ -58,7 +58,15 @@ export function Markdown({
   );
 }
 
-/** Whether the body already starts with its own top heading. */
-export function hasTitle(body: string): boolean {
-  return /^(?:\uFEFF)?(?:---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n)?\s*#[ \t]/.test(body);
+/** Keeps content that cannot be drawn from taking the rest of the page with it. */
+export class ContentBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  override render(): ReactNode {
+    return this.state.failed ? <p role="alert">This content cannot be shown.</p> : this.props.children;
+  }
 }
