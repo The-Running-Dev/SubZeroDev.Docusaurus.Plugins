@@ -1,9 +1,13 @@
 # Acceptance scenarios
 
 Scenarios from the [independent red team](redteam/2026-12-31-01-independent.md) to turn into tests. It
-is not the design ([10-design.md](10-design.md)) or the slice plan (`30-slices.md`); the slice plan is not written yet, and
+is not the design ([10-design.md](10-design.md)) or the slice plan ([30-slices.md](30-slices.md)), and
 it selects no mechanism. None of these has been run. Checks of search, feeds, sitemap, MCP, HTTP status,
 redirects and the Journal wait for the later [server phase](00-brief.md#phases).
+
+Removal and restore, coherent publication, address ownership and the Journal's rules are checks of
+whatever publishes the content, not of the plugin ([brief](00-brief.md#outside-the-plugin)). The
+plugin's own checks are in the [slices](30-slices.md).
 
 ## Removal and restore (F16)
 

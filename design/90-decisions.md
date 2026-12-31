@@ -4,6 +4,31 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldest word for word into `design/decisions/` and lists every entry in an `## Index` here; `--show "<words>"` prints an archived one.
 
+## 2026-12-31 — The plugin only reads; publishing is outside it
+
+- **Context:** the first design put a publisher command in the package. Replaces the publisher parts
+  of the entries below and the one-file-per-page source layout.
+- **Chosen:** the plugin reads a manifest URL and shows what is there; something external writes it.
+  The author's choice.
+- **Rejected:** a publish, restore and release-check command in the plugin.
+
+## 2026-12-31 — The web server sends unknown addresses to a content loader route
+
+- **Context:** a direct link to a new page has no file. Replaces the general "fallback page" wording
+  below. The author's choice.
+- **Chosen:** a rewrite to the catch-all content route; a redirect carrying the original path where a
+  host cannot rewrite.
+- **Rejected:** relying on the router alone (the server answers before it runs); a custom error page
+  (answers "not found" for real pages), left uncovered for now.
+
+## 2026-12-31 — Small choices for the first version
+
+- **Context:** needed to build; each is easy to change later.
+- **Chosen:** one file per page with its details inside it; JSON pages carry Markdown in `body`; no
+  raw HTML, SVG or diagrams; runtime pages have their own sidebar.
+- **Rejected:** a separate index file (two places to edit); an HTML allowlist now (nothing in the
+  sample site needs it); changing the theme's sidebar (needed only for the Journal).
+
 ## 2026-12-31 — Browser-only first version, reading a public manifest
 
 - **Context:** publishing must not rebuild the site.

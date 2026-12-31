@@ -1,13 +1,13 @@
 # First proof plan
 
 A short plan for the first proof only. It is not the design (`10-design.md`) or the slice plan
-(`30-slices.md`, not written yet). It covers the browser-only first version.
+([30-slices.md](30-slices.md)). It covers the browser-only first version.
 
 ## Proposed steps (inferred, open to change at design)
 
 1. Build a minimal sample site once, then publish an article with a never-before-seen slug as data only.
-2. Serve that article at its own URL without running `docusaurus build`. The static host serves the
-   site's fallback page for it, and an unknown path shows the not-found page.
+2. Serve that article at its own URL without running `docusaurus build`. The web server sends it to the
+   content loader, and an unknown path shows the not-found page.
 3. Check that in-app navigation reaches it.
 4. Confirm the built bundles, route table and process start time are unchanged, and that update and
    delete behave the same way.
@@ -35,6 +35,6 @@ The proof does not implement the Journal. Its design has to account for:
 - Whether a new page must be readable without JavaScript (open in the brief).
 - Whether server-side rendering is used, on each request or once at publish time, or not at all (open
   in the brief).
-- Whether the fallback page renders a new address correctly in a production build.
+- Whether the content loader renders a new address correctly in a production build.
 - Whether it depends on private, version-specific Docusaurus APIs.
 - What a third-party developer's host must run (red team F3).

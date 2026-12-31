@@ -1,7 +1,7 @@
 # Script injection plan
 
 A short plan for keeping downloaded content from running script. It is not the design
-([10-design.md](10-design.md)) or the slice plan (`30-slices.md`, not written yet). Feeds, sitemap
+([10-design.md](10-design.md)) or the slice plan ([30-slices.md](30-slices.md)). Feeds, sitemap
 and MCP output come with the later server phase.
 
 ## Direction (mine)
@@ -19,14 +19,13 @@ Something must prevent script injection when downloaded content is put into the 
 5. Test with known malicious samples, and check every place the result is rendered.
 6. Encode for the place a value is used: HTML, attributes, script data, URLs and XML. Check link and
    image addresses, and treat diagrams and SVG as untrusted too.
-7. Let content references, including paths resolved while publishing or serving, reach only the configured content
+7. Let content references, including paths resolved while reading, reach only the configured content
    location, and check the shape of loaded data. This needs no versioned schema.
-8. Require authorization to publish. The example has no open write endpoint and gives no
-   unrestricted access to the host's resources.
+8. The plugin has no write endpoint. Who may publish is for whatever publishes the content to
+   control.
 9. Add a content security policy as a second layer where the host allows it.
 
-This is separate from the optional publish-time check for React code. That check rejects a file.
-This protection applies to whatever is rendered.
+This protection applies to whatever is rendered, whatever wrote the content.
 
 Check the allowlist against what the Journal actually uses, so it does not remove features.
 
@@ -42,8 +41,7 @@ Each is checked everywhere the content is rendered:
 - hostile link and image addresses;
 - hostile Mermaid and SVG input;
 - content that breaks out of RSS, Atom or sitemap XML;
-- content references that try traversal or an unapproved location;
-- a publication attempt without authorization.
+- content references that try traversal or an unapproved location.
 
 ## Open
 

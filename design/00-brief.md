@@ -29,13 +29,16 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - Replacing Docusaurus, forking it, or carrying a permanent core patch.
 - Another CMS, static-site generator or framework, or a rewrite of the Journal.
 - A broad redesign of the Journal or its theme.
+- Publishing, in the plugin. Something external puts the content and manifest at a URL; the plugin
+  only reads them.
 - A message broker in the first version.
 - Running downloaded content as code (arbitrary MDX, JSX import paths or evaluated JavaScript).
 - Editorial checks, such as holding back drafts. They happen before content reaches the plugin, and
   each site does its own.
 
 ## Phases
-The definition of done below is for the whole programme.
+The definition of done below is for the whole programme. In it, "publish" means changing the content
+at the manifest URL, which something outside the plugin does.
 
 **First version: browser only.** No server program. The browser reads a public manifest, loads the
 pages and creates their links. It is proven on a sample site. Search engines and link previews do
@@ -48,8 +51,8 @@ not matter yet.
 - redirects and a private manifest;
 - moving the Journal, which depends on the items above.
 
-In the first version a static host must answer unknown addresses with the site's fallback page
-(`404.html` or a single-page rewrite), so that a direct link to a new page loads.
+In the first version the web server must send unknown addresses to the plugin's content loader, by
+rewrite or else redirect, so that a direct link to a new page loads.
 
 ## Definition of done
 - A developer can install the public plugin from npm into a clean site and publish a new page
@@ -71,30 +74,14 @@ In the first version a static host must answer unknown addresses with the site's
 - Downloaded content cannot inject script into a page: whether Markdown or JSON, including titles,
   metadata, links and feeds, it is treated as untrusted wherever it is rendered or used, and tests with malicious samples show it. Plan:
   [06-script-injection-plan.md](06-script-injection-plan.md).
-- Publishing refuses to add or move a page to an address the site already uses or reserves, including
-  generated listing and tag pages, redirects, aliases and the same address written differently, such
-  as with a trailing slash. Updating a page at its own address works. A release or rollback of the
-  site that would take a published page's address is refused.
-- An older publication never overwrites a newer one, whichever finishes first.
-- Removed content stays removed from everything the site serves, including pages, data files, search,
-  feeds, sitemap, the MCP bundle and the site's own caches, also after an earlier snapshot is
-  restored. A restore is a new publication that I authorize, not an old one arriving late. A deleted
-  article comes back only when I deliberately publish it again. Copies already downloaded, or cached
-  by others, are outside this.
+- The plugin only reads. A built page wins over an entry with the same address, a missing or broken
+  manifest or file is handled without breaking built pages, and a removed entry is not shown after a
+  reload. A reader moving around an open site does not see two manifests mixed.
 - A release, upgrade or rollback of the site itself keeps the latest published content and leaves it
   rendering, and tests show it.
-- A publication becomes visible as a whole: pages, listings and their paging, search, feeds, sitemap,
-  MCP bundle and published assets change together, and an older job cannot overwrite any of them. A
-  reader moving around an open site does not see old and new mixed. A broken or interrupted
-  publication leaves the previous complete set live, and an earlier content snapshot can be restored.
 - The Journal works at its original URLs on the VPS with what it has today, including clean mode,
   search, complete RSS and Atom feeds, sitemap, SEO, redirects and the read-only MCP content bundle.
-- The Journal's own publishing rules behave as they do now: drafts and templates are not published,
-  unlisted and noindex keep their separate meanings, authoring validation still runs, and pages and
-  assets appear in or stay out of search, feeds, sitemap and the MCP bundle as today. These rules
-  belong to the Journal's publisher, reusing its existing checks, not to the plugin.
 - A checklist is written from the live site before building starts.
-- The Journal's published content is backed up.
 - The production domain moves only when all of these hold:
   - the new server has the latest approved content, including anything published while the move was
     being prepared;
@@ -113,6 +100,31 @@ In the first version a static host must answer unknown addresses with the site's
   write-up for the Docusaurus community that I submit myself.
 - If a condition for the move is not met, the domain does not move. If anything in this list is not
   met, the work is not reported as done.
+
+## Outside the plugin
+These still hold. They belong to whatever publishes the content, or to the Journal, not to the plugin.
+
+- Publishing refuses to add or move a page to an address the site already uses or reserves, including
+  generated listing and tag pages, redirects, aliases and the same address written differently, such
+  as with a trailing slash. Updating a page at its own address works. A release or rollback of the
+  site that would take a published page's address is refused.
+- An older publication never overwrites a newer one, whichever finishes first.
+- Removed content stays removed from everything the site serves, including pages, data files, search,
+  feeds, sitemap, the MCP bundle and the site's own caches, also after an earlier snapshot is
+  restored. A restore is a new publication that I authorize, not an old one arriving late. A deleted
+  article comes back only when I deliberately publish it again. Copies already downloaded, or cached
+  by others, are outside this.
+- A publication becomes visible as a whole: pages, listings and their paging, search, feeds, sitemap,
+  MCP bundle and published assets change together, and an older job cannot overwrite any of them. A
+  reader moving around an open site does not see old and new mixed. A broken or interrupted
+  publication leaves the previous complete set live, and an earlier content snapshot can be restored.
+- The Journal's own publishing rules behave as they do now: drafts and templates are not published,
+  unlisted and noindex keep their separate meanings, authoring validation still runs, and pages and
+  assets appear in or stay out of search, feeds, sitemap and the MCP bundle as today. These rules
+  belong to the Journal's publisher, reusing its existing checks, not to the plugin.
+- The Journal's published content is backed up.
+- Optional safeguard, not required: the publisher rejects a Markdown file that contains React code,
+  with a clear message.
 
 Scenarios for testing these later: [07-acceptance-scenarios.md](07-acceptance-scenarios.md).
 
@@ -148,11 +160,9 @@ Maintained.
 - Assumed: the non-goals list is drawn from limits the handoff states. Its conditional ones are
   left out: a core patch may be proposed for approval if no extension point works.
 - Assumed: a separate content repository is a later follow-up, not part of this work.
-- Optional safeguard, not required: the publisher rejects a Markdown file that contains React code,
-  with a clear message.
 - There is no rollback of the move to the VPS at this point, so none is rehearsed.
 - Deferred: the plugin also goes to GitHub Packages, after npmjs.com.
-- The first version runs on a static host that can serve a fallback page. Whether GitHub Pages is
+- The first version runs on a static host that can rewrite or redirect unknown addresses. Whether GitHub Pages is
   supported and documented for third-party sites is still undecided.
 - For design: how quickly a removal must reach the site's own caches. No figure is set.
 - Open, to decide later: must a newly published page be readable without JavaScript? These depend on
