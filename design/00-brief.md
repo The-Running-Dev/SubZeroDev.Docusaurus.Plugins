@@ -31,14 +31,16 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
 - A broad redesign of the Journal or its theme.
 - A message broker in the first version.
 - Running downloaded content as code (arbitrary MDX, JSX import paths or evaluated JavaScript).
+- Editorial checks, such as holding back drafts. They happen before content reaches the plugin, and
+  each site does its own.
 
 ## Definition of done
 - A developer can install the public plugin from npm into a clean site and publish a new page
   without rebuilding that site.
 - Everything publishes without a rebuild: articles, documentation pages and standalone pages alike can
-  be added, changed and deleted. Published content is data only (Markdown for the Journal's articles
-  and docs, JSON for other pages), shown through a content plugin with its own styling, with no
-  versioned schema and no component registry. Pages written in React or MDX still need a rebuild.
+  be added, changed and deleted. Published content is data only (the Journal's articles and docs
+  are written in Markdown and may be delivered as JSON; other pages are JSON), shown through a
+  content plugin with its own styling, with no versioned schema and no component registry. Pages written in React or MDX still need a rebuild.
 - Publishing, updating and deleting an article leaves the application image, built assets, route
   table and container start time unchanged.
 - After a publish, update or delete on the Journal, the home and tag listings, search, RSS, Atom,
