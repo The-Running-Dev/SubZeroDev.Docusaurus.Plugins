@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { fileUrl, ManifestInvalid, pageBody, parseManifest } from '../src/format.js';
 
@@ -15,6 +16,13 @@ const page = {
 describe('manifest', () => {
   test('accepts a well-formed one', () => {
     assert.equal(parseManifest({ pages: [page] }, manifestUrl).pages.length, 1);
+  });
+
+  test('accepts the example in the README', (context) => {
+    const warn = context.mock.method(console, 'warn', () => {});
+    const [, example] = /```json\r?\n([\s\S]*?)```/.exec(readFileSync('README.md', 'utf8'))!;
+    assert.equal(parseManifest(JSON.parse(example!), manifestUrl).pages.length, 2);
+    assert.equal(warn.mock.callCount(), 0);
   });
 
   test('rejects the wrong shape', () => {
