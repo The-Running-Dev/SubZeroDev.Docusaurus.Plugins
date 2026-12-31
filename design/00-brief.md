@@ -48,13 +48,11 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   table and container start time unchanged.
 - After a publish, update or delete on the Journal, the home and tag listings, search, RSS, Atom,
   sitemap and MCP content bundle all reflect it, without a rebuild.
-- A published article returns HTTP 200 with its title, canonical URL, metadata and readable body
-  without JavaScript. An unknown or removed path returns a real 404.
-- The plugin's documentation states what a developer's host must run to serve a newly published page
-  that way, and the runnable example includes it.
+- A published article returns HTTP 200 at its own URL. An unknown or removed path returns a real 404.
+- The plugin's documentation states what a developer's host must run to serve a newly published page,
+  and the runnable example includes it.
 - Downloaded content cannot inject script into a page: whether Markdown or JSON, including titles,
-  metadata, links and feeds, it is treated as untrusted wherever it is used, on the server and in
-  the browser, and tests with malicious samples show it. Plan:
+  metadata, links and feeds, it is treated as untrusted wherever it is rendered or used, and tests with malicious samples show it. Plan:
   [06-script-injection-plan.md](06-script-injection-plan.md).
 - Publishing refuses to add or move a page to an address the site already uses or reserves, including
   generated listing and tag pages, redirects, aliases and the same address written differently, such
@@ -105,11 +103,9 @@ Scenarios for testing these later: [07-acceptance-scenarios.md](07-acceptance-sc
 A routing proof in a minimal sample site: build once, then publish an article with a never-before-seen
 slug as data only. It loads by direct URL and by in-app navigation, an unknown path returns 404, and
 the built bundles, route table and process start time are unchanged. Updating and deleting work too.
-The new article's title and body are readable without JavaScript, provided by server-side rendering.
 The proof then covers one documentation page, including its sidebar entry, and one JSON page, next to
-an ordinary built page, in a production build of a real Docusaurus site: direct loading, readable
-without JavaScript, correct hydration, navigation both ways, and add, update and delete without a
-rebuild or restart.
+an ordinary built page, in a production build of a real Docusaurus site: direct loading, navigation
+both ways, and add, update and delete without a rebuild or restart.
 The chosen routing and rendering mechanism is recorded as a decision before features are added.
 Plan: [05-first-proof-plan.md](05-first-proof-plan.md).
 
@@ -140,3 +136,8 @@ Maintained.
 - Deferred: the plugin also goes to GitHub Packages, after npmjs.com.
 - Deferred: maybe support static-only hosting, such as GitHub Pages, for third-party sites.
 - For design: how quickly a removal must reach the site's own caches. No figure is set.
+- Open, to decide later: must a newly published page be readable without JavaScript? These depend on
+  the answer: what search engines and link previews see of a new page's title, canonical URL,
+  metadata and body, and so whether the Journal keeps its SEO behaviour after the move.
+- Open, to decide later: is server-side rendering used? It was an idea, not a decision. Reading without
+  JavaScript may depend on it, or on rendering at publish time, and so may what a host must run.

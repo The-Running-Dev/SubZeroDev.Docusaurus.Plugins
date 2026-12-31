@@ -16,6 +16,11 @@ private tooling were replaced with neutral wording.
 | F22 Journal draft and unlisted behaviour | Addressed | Brief, definition of done; 07 scenarios |
 | F23 recovery not proven | Addressed | Brief, definition of done; 07 scenarios |
 
+Later, the author reopened two things these findings assumed: that a new page is readable without
+JavaScript, and that server-side rendering provides it. Both are now open questions in the brief. This
+changes F2's disposition, and removes the no-JavaScript and hydration checks from F19's proof. The
+review below is kept as received.
+
 "Addressed" means the wording now rules out the counterexample. Nothing is implemented or tested, and
 this review has not been rerun on the new wording.
 
