@@ -298,4 +298,3 @@ test('the manifest and content can be on another origin that allows it', async (
     rmSync(folder, { recursive: true, force: true });
   }
 });
-
