@@ -2,7 +2,15 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { chmodSync, cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  chmodSync,
+  cpSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -69,7 +77,7 @@ const serve = (site: string, variant: string, extra: string[] = []) =>
     `--volume=${site}:/usr/share/nginx/html:ro`,
     `--volume=${resolve(`sample/server/${variant}.conf`)}:/etc/nginx/conf.d/default.conf:ro`,
     ...extra,
-    'nginx:1.29-alpine',
+    'nginx:1.29-alpine'
   );
 
 async function ready(container: string): Promise<string> {
@@ -173,13 +181,14 @@ for (const variant of ['rewrite', 'redirect']) {
 
     test('a redirect path outside the runtime addresses is ignored', async () => {
       await page.goto(`${origin}/content/?path=/elsewhere`);
-      await heading('Page Not Found');
+      // What is left is the runtime address itself, which shows the article list.
+      await page.locator('.pagination-nav').waitFor({ state: 'attached' });
       assert.equal(page.url(), `${origin}/content/?path=/elsewhere`);
     });
 
     test('a redirect path the router cannot read is ignored', async () => {
       await page.goto(`${origin}/content/?path=/content/%25zz%`);
-      await heading('Page Not Found');
+      await page.locator('.pagination-nav').waitFor({ state: 'attached' });
     });
 
     test('Markdown and JSON files are drawn with the theme, and anchors work', async () => {
@@ -208,7 +217,7 @@ for (const variant of ['rewrite', 'redirect']) {
           '![three](javascript:window.ran=1) ![four](drawing.svg)',
           '```mermaid\ngraph TD; A-->B\n```',
           'The end.',
-        ].join('\n\n'),
+        ].join('\n\n')
       );
       const bad = { ...entry, file: 'hostile.md', title: hostile, summary: hostile };
       manifest(JSON.stringify({ pages: [bad] }));
@@ -258,6 +267,135 @@ for (const variant of ['rewrite', 'redirect']) {
       await heading('Page Not Found');
     });
 
+    test('articles and tag pages follow the manifest, drawn by the theme', async () => {
+      const older = {
+        ...entry,
+        id: 'older',
+        address: '/content/older',
+        kind: 'article',
+        title: 'Older article',
+        date: '2026-01-01',
+        tags: ['y'],
+      };
+      const newer = {
+        ...older,
+        id: 'newer',
+        address: '/content/newer',
+        title: 'Newer article',
+        date: '2026-02-01',
+        summary: 'A short summary.',
+        tags: ['X'],
+      };
+      writeFileSync(join(runtime, entry.file), 'The article body.');
+      manifest(JSON.stringify({ pages: [older, newer] }));
+      const titles = page.locator('article h2');
+
+      await page.goto(`${origin}/content`);
+      await titles.first().waitFor();
+      assert.deepEqual(await titles.allTextContents(), ['Newer article', 'Older article']);
+      await page.getByText('A short summary.').waitFor();
+      await page.evaluate('window.sameDocument = true');
+
+      await page.locator('article').getByRole('link', { name: 'X', exact: true }).click();
+      await page.getByRole('heading', { level: 1, name: /tagged with "X"/ }).waitFor();
+      assert.deepEqual(await titles.allTextContents(), ['Newer article']);
+      await page.getByRole('link', { name: 'View All Tags' }).click();
+      await heading('Tags');
+      await page.getByRole('link', { name: /^y/ }).click();
+      await page.getByRole('heading', { level: 1, name: /tagged with "y"/ }).waitFor();
+      await titles.getByRole('link', { name: 'Older article' }).click();
+      await heading('Older article');
+      assert.equal(await page.evaluate('window.sameDocument'), true);
+
+      // A direct link to a tag page, however the tag is cased.
+      await page.goto(`${origin}/content/tags/x`);
+      await titles.first().waitFor();
+      assert.deepEqual(await titles.allTextContents(), ['Newer article']);
+
+      manifest(JSON.stringify({ pages: [older] }));
+      await page.reload();
+      await heading('Page Not Found');
+      await page.goto(`${origin}/content`);
+      await titles.first().waitFor();
+      assert.deepEqual(await titles.allTextContents(), ['Older article']);
+    });
+
+    test('an entry at a list address wins over the list', async () => {
+      manifest(JSON.stringify({ pages: [{ ...entry, address: '/content' }] }));
+      await page.goto(`${origin}/content`);
+      await heading(entry.title);
+      await page.getByText('The article body.').waitFor();
+    });
+
+    test('documentation entries share a sidebar in position order', async () => {
+      const doc = (id: string, title: string, sidebarPosition?: number) => ({
+        ...entry,
+        id,
+        title,
+        sidebarPosition,
+        address: `/content/docs/${id}`,
+        kind: 'doc',
+      });
+      manifest(
+        JSON.stringify({
+          pages: [doc('last', 'No position'), doc('two', 'Second', 2), doc('one', 'First', 1)],
+        })
+      );
+      await page.goto(`${origin}/content/docs/two`);
+      await heading('Second');
+      const links = page.locator('aside a.menu__link');
+      assert.deepEqual(await links.allTextContents(), ['First', 'Second', 'No position']);
+      assert.equal(await page.locator('aside a.menu__link--active').textContent(), 'Second');
+      await page.evaluate('window.sameDocument = true');
+      await links.first().click();
+      await heading('First');
+      assert.equal(await page.evaluate('window.sameDocument'), true);
+    });
+
+    test('a percent sign in a tag and an encoded address still link and highlight', async () => {
+      const doc = {
+        ...entry,
+        id: 'spaced',
+        address: '/content/docs/a%20b',
+        kind: 'doc',
+        title: 'Spaced',
+      };
+      const post = {
+        ...entry,
+        id: 'percent',
+        address: '/content/percent',
+        kind: 'article',
+        date: '2026-01-01',
+        tags: ['100%'],
+      };
+      writeFileSync(join(runtime, entry.file), 'The article body.');
+      manifest(JSON.stringify({ pages: [doc, post] }));
+
+      await page.goto(`${origin}/content`);
+      await page.locator('article').getByRole('link', { name: '100%', exact: true }).click();
+      await page.getByRole('heading', { level: 1, name: /tagged with "100%"/ }).waitFor();
+      await page.goto(`${origin}/content/docs/a%20b`);
+      await page.locator('aside a.menu__link--active').waitFor();
+    });
+
+    test('a built page reads a data file, and a changed list shows after a reload', async () => {
+      const list = (...names: string[]) =>
+        writeFileSync(
+          join(runtime, 'projects.json'),
+          JSON.stringify(names.map((name) => ({ name })))
+        );
+      list('One');
+      manifest(JSON.stringify({ pages: [], data: { projects: 'projects.json' } }));
+      await page.goto(`${origin}/projects`);
+      const items = page.locator('main li');
+      await items.first().waitFor();
+      assert.deepEqual(await items.allTextContents(), ['One']);
+      list('One', 'Two');
+      await page.reload();
+      await items.nth(1).waitFor();
+      assert.deepEqual(await items.allTextContents(), ['One', 'Two']);
+    });
+
     test('the pages raised no script errors', () => {
       assert.deepEqual(pageErrors, []);
     });
@@ -290,8 +428,17 @@ test('the manifest and content can be on another origin that allows it', async (
   try {
     execFileSync(
       process.execPath,
-      [resolve('node_modules/@docusaurus/core/bin/docusaurus.mjs'), 'build', 'sample', '--out-dir', folder],
-      { env: { ...process.env, RUNTIME_MANIFEST_URL: `${contentOrigin}/manifest.json` }, stdio: 'pipe' },
+      [
+        resolve('node_modules/@docusaurus/core/bin/docusaurus.mjs'),
+        'build',
+        'sample',
+        '--out-dir',
+        folder,
+      ],
+      {
+        env: { ...process.env, RUNTIME_MANIFEST_URL: `${contentOrigin}/manifest.json` },
+        stdio: 'pipe',
+      }
     );
     container = serve(folder, 'rewrite');
     const origin = await ready(container);

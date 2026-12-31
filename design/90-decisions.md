@@ -75,5 +75,13 @@ Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldes
 - **Rejected:** MDX in the browser (runs code); converting to HTML and cleaning it (more to get
   wrong than never making the elements).
 
+## 2026-12-31 — A bad entry is skipped
+
+- **Context:** The theme's article list fails on an article without a date. Rejecting the whole
+  manifest for one bad entry takes every page down.
+- **Chosen:** A bad entry is left out with a console warning, and the rest of the manifest loads
+  (author's choice).
+- **Rejected:** Rejecting the manifest; showing a made-up date.
+
 ## Open
 <Questions still undecided. A *todo* noticed while building is a GitHub issue, not an entry here.>

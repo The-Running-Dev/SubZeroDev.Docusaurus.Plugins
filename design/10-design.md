@@ -79,16 +79,17 @@ the manifest.
 | --- | --- | --- |
 | Article list | `@theme/BlogListPage` | `BlogPostProvider` (used inside it) |
 | Tags and tag pages | `@theme/BlogTagsListPage`, `@theme/BlogTagsPostsPage` | `BlogPostProvider` |
-| Documentation sidebar | `@theme/DocSidebar` | `DocsSidebarProvider`, `DocSidebarItemsExpandedStateProvider` |
+| Documentation sidebar | `@theme/DocRoot/Layout` (draws `DocSidebar`) | `DocsSidebarProvider` |
 
-Gaps, from reading the 3.10.2 sources and not yet run:
+Gaps, as built against 3.10.2. Every component in the table could be used:
 
 - The components' properties are not a documented, stable interface. Only tested versions are
   supported, and a browser test covers each one.
 - A list item expects compiled content. The runtime passes a component that shows the entry's
   summary, with the metadata filled from the manifest.
 - The manifest has no sidebar categories, so the sidebar is one level.
-- The site needs the classic theme and the blog and docs plugins installed.
+- The site needs the classic theme. The blog and docs packages come with it; their plugins do not
+  have to be turned on.
 
 If a component cannot be fed this way without patching Docusaurus, the plugin draws that one with
 the theme's smaller parts and says so.

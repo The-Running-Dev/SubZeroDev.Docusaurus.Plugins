@@ -18,21 +18,40 @@ describe('manifest', () => {
   });
 
   test('rejects the wrong shape', () => {
-    for (const value of [
-      null,
-      {},
-      { pages: [{ ...page, title: '' }] },
-      { pages: [{ ...page, address: '/content/a/' }] },
-      { pages: [page, { ...page, id: 'b', address: '/Content/A' }] },
-      { pages: [], data: { list: '../list.json' } },
-    ]) {
+    for (const value of [null, {}, { pages: [], data: [] }]) {
       assert.throws(() => parseManifest(value, manifestUrl), ManifestInvalid);
     }
   });
 
+  test('leaves out a bad entry and keeps the rest', (context) => {
+    const warn = context.mock.method(console, 'warn', () => {});
+    const other = { ...page, id: 'b', address: '/content/b' };
+    for (const bad of [
+      null,
+      { ...other, title: '' },
+      { ...other, address: '/content/b/' },
+      { ...other, address: '/Content/A' },
+      { ...other, file: '../b.md' },
+      { ...other, kind: 'article' },
+      { ...other, kind: 'article', date: 'soon' },
+    ]) {
+      assert.deepEqual(parseManifest({ pages: [page, bad] }, manifestUrl).pages, [page]);
+    }
+    assert.equal(warn.mock.callCount(), 7);
+    const data = { good: 'list.json', bad: '../list.json' };
+    assert.deepEqual(parseManifest({ pages: [], data }, manifestUrl).data, { good: 'list.json' });
+  });
+
   test('keeps file references inside its own location', () => {
     assert.equal(fileUrl('pages/a.md', manifestUrl), 'https://content.example/site/pages/a.md');
-    for (const file of ['/a.md', '../a.md', 'https://other.example/a.md', '//other.example/a.md', '..%2Fa.md', '..%5ca.md']) {
+    for (const file of [
+      '/a.md',
+      '../a.md',
+      'https://other.example/a.md',
+      '//other.example/a.md',
+      '..%2Fa.md',
+      '..%5ca.md',
+    ]) {
       assert.throws(() => fileUrl(file, manifestUrl), ManifestInvalid);
     }
   });

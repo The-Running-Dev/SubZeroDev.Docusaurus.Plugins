@@ -69,7 +69,7 @@ export interface PageEntry {
   file: string; // relative to the manifest URL
   title: string;
   summary?: string;
-  date?: string; // ISO 8601
+  date?: string; // ISO 8601; required for an article
   tags?: string[];
   sidebarPosition?: number;
 }
@@ -84,10 +84,14 @@ export interface PageEntry {
 
 ## Error semantics
 
+A single bad entry (a missing or wrong field, an article without a readable `date`, a repeated
+address, or a file reference outside the manifest's location) is left out with a console warning, and
+the rest of the manifest is used. Of two entries with one address, the first is kept.
+
 | Error | Raised when | Result | Retry |
 | --- | --- | --- | --- |
 | `ManifestUnavailable` | Fetch fails | Error view on runtime pages | Visitor retries |
-| `ManifestInvalid` | Shape, address or reference check fails | Error view; nothing from it is shown | After the manifest is fixed |
+| `ManifestInvalid` | No `pages` list, `data` not an object, or the manifest or a page file is not valid JSON | Error view; nothing from it is shown | After the manifest is fixed |
 | `ContentMissing` | A referenced file is not found | One full reload, then error view | Automatic once |
 | `ContentUnavailable` | A referenced file cannot be fetched for another reason | Error view | Visitor retries |
 | `PageNotFound` | No entry matches | Not-found view | No |
