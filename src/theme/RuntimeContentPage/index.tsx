@@ -6,6 +6,7 @@ import Layout from '@theme/Layout';
 import NotFoundContent from '@theme/NotFound/Content';
 import { redirectedPath, siteRelative } from '../../address.js';
 import { forgetManifest, loadPage, type Page } from '../../load.js';
+import { hasTitle, Markdown } from '../../markdown.js';
 import { pluginName, type RuntimeContentOptions } from '../../options.js';
 
 type State = Page | { status: 'loading' };
@@ -38,7 +39,7 @@ export default function RuntimeContentPage(): React.ReactNode {
   useEffect(() => {
     const redirected = redirectedPath(search, siteConfig.baseUrl, addresses);
     if (redirected) {
-      history.replace(redirected + hash);
+      history.replace(redirected + window.location.hash);
       return undefined;
     }
     let current = true;
@@ -50,10 +51,21 @@ export default function RuntimeContentPage(): React.ReactNode {
     return () => {
       current = false;
     };
-  }, [pathname, search, hash, attempt, manifestUrl, addresses, siteConfig.baseUrl, history]);
+  }, [pathname, search, attempt, manifestUrl, addresses, siteConfig.baseUrl, history]);
 
   // Never show one address the page that was loaded for another.
   const state: State = loaded?.pathname === pathname ? loaded.state : { status: 'loading' };
+
+  // The content arrives after the page, so the browser cannot scroll to an anchor by itself.
+  const shown = state.status === 'ready';
+  useEffect(() => {
+    if (!shown || !hash) return;
+    try {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    } catch {
+      // A fragment that is not valid encoding names no heading.
+    }
+  }, [shown, pathname, hash]);
 
   if (state.status === 'error' && state.kind === 'PageNotFound') {
     return (
@@ -68,9 +80,13 @@ export default function RuntimeContentPage(): React.ReactNode {
       <main className="container margin-vert--lg">
         {state.status === 'loading' && <p>Loading…</p>}
         {state.status === 'ready' && (
-          <article>
-            <h1>{state.title}</h1>
-            <div style={{ whiteSpace: 'pre-wrap' }}>{state.body}</div>
+          <article className="markdown">
+            {!hasTitle(state.body) && <h1>{state.title}</h1>}
+            <Markdown
+              body={state.body}
+              contentUrl={state.contentUrl}
+              manifestUrl={state.manifestUrl}
+            />
           </article>
         )}
         {state.status === 'error' && (

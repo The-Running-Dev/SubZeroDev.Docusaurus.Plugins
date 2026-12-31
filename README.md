@@ -1,8 +1,8 @@
 # SubZeroDev.Docusaurus.Plugins
 
 A Docusaurus plugin for runtime content: a page listed in a manifest opens on an already built site,
-without a rebuild. Early development: nothing is published yet. So far a page shows its title and its
-body as plain text.
+without a rebuild. Early development: nothing is published yet. So far single pages work, drawn with
+the site's own styles; article lists, tags and the sidebar are still to come.
 
 ## Try it
 
@@ -31,6 +31,12 @@ The web server has to send unknown addresses below each address to the page buil
 (`content/index.html`, or `content.html` with `trailingSlash: false`); see
 [sample/server](sample/server/). A manifest on another origin also needs that origin to allow the
 site to fetch it (CORS). The manifest format is in [the contract](design/20-contract.md).
+
+Content is Markdown, in its own file or in the `body` of a JSON file. A page takes its title from the
+manifest unless the Markdown starts with its own `#` heading. Raw HTML is left out, links keep only
+web and mail addresses, SVG images are not shown and diagram blocks show as code. Image paths are
+read from beside the content file and must stay inside the manifest's location; full `https` image
+addresses also work.
 
 ## Prerequisites
 

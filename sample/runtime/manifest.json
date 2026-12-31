@@ -7,6 +7,14 @@
       "format": "markdown",
       "file": "never-seen-before.md",
       "title": "Never seen before"
+    },
+    {
+      "id": "from-json",
+      "address": "/content/from-json",
+      "kind": "page",
+      "format": "json",
+      "file": "from-json.json",
+      "title": "From JSON"
     }
   ]
 }
