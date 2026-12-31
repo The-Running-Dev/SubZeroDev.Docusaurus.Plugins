@@ -7,14 +7,14 @@ private tooling were replaced with neutral wording.
 
 | Finding | State | Where |
 |---|---|---|
-| F16 removal, restore and caches | Awaiting the author's ruling | Brief unchanged |
-| F17 circular cutover condition | Addressed | Brief, definition of done |
-| F18 mixed publication state | Addressed | Brief, definition of done |
-| F19 article-only proof | Proof widened; scope of existing React pages awaits the author | Brief, narrowest version; 05 plan |
-| F20 address ownership | Addressed | Brief, definition of done |
+| F16 removal, restore and caches | Rules written; republishing and cache scope await the author | Brief, definition of done and open questions; 07 scenarios |
+| F17 circular cutover condition | Addressed | Brief, definition of done; 07 scenarios |
+| F18 mixed publication state | Addressed | Brief, definition of done; 07 scenarios |
+| F19 article-only proof | Proof widened; project and series lists await the author | Brief, narrowest version and open questions; 05 plan |
+| F20 address ownership | Addressed | Brief, definition of done; 07 scenarios |
 | F21 script injection coverage | Addressed | Brief, definition of done; 06 plan |
-| F22 Journal draft and unlisted behaviour | Awaiting the author's ruling | Brief unchanged |
-| F23 recovery not proven | Addressed | Brief, definition of done |
+| F22 Journal draft and unlisted behaviour | Addressed | Brief, definition of done; 07 scenarios |
+| F23 recovery not proven | Addressed | Brief, definition of done; 07 scenarios |
 
 "Addressed" means the wording now rules out the counterexample. Nothing is implemented or tested, and
 this review has not been rerun on the new wording.

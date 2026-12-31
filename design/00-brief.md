@@ -54,45 +54,59 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   metadata, links and feeds, it is treated as untrusted wherever it is used, on the server and in
   the browser, and tests with malicious samples show it. Plan:
   [06-script-injection-plan.md](06-script-injection-plan.md).
-- Publishing refuses to add or move a page to an address that another page or file already uses,
-  including the same address written differently, such as with a trailing slash. Updating a page at
-  its own address works. A release of the site that would take a published page's address is refused.
+- Publishing refuses to add or move a page to an address the site already uses or reserves, including
+  generated listing and tag pages, redirects, aliases and the same address written differently, such
+  as with a trailing slash. Updating a page at its own address works. A release or rollback of the
+  site that would take a published page's address is refused.
 - An older publication never overwrites a newer one, whichever finishes first.
-- Removed content stays removed, including after an earlier snapshot is restored and in cached copies.
-- A release or rollback of the site itself leaves the latest published pages working, and tests show
-  it.
-- A publication becomes visible as a whole: pages, listings, search, feeds, sitemap and MCP bundle
-  change together. A broken or interrupted publication leaves the previous complete set live, and an
-  earlier content snapshot can be restored.
+- Removed content stays removed from everything the site serves, including pages, data files, search,
+  feeds, sitemap, the MCP bundle and the site's own caches, also after an earlier snapshot is
+  restored. A restore is a new publication that I authorize, not an old one arriving late. Copies
+  already downloaded, or cached by others, are outside this.
+- A release, upgrade or rollback of the site itself keeps the latest published content and leaves it
+  rendering, and tests show it.
+- A publication becomes visible as a whole: pages, listings and their paging, search, feeds, sitemap,
+  MCP bundle and published assets change together, and an older job cannot overwrite any of them. A
+  reader moving around an open site does not see old and new mixed. A broken or interrupted
+  publication leaves the previous complete set live, and an earlier content snapshot can be restored.
 - The Journal works at its original URLs on the VPS with what it has today, including clean mode,
   search, complete RSS and Atom feeds, sitemap, SEO, redirects and the read-only MCP content bundle.
+- The Journal's own publishing rules behave as they do now: drafts and templates are not published,
+  unlisted and noindex keep their separate meanings, authoring validation still runs, and pages and
+  assets appear in or stay out of search, feeds, sitemap and the MCP bundle as today. These rules
+  belong to the Journal's publisher, reusing its existing checks, not to the plugin.
 - A checklist is written from the live site before building starts.
 - The Journal's published content is backed up.
 - The production domain moves only when all of these hold:
   - the new server has the latest approved content, including anything published while the move was
     being prepared;
-  - parity is measured there against a freshly captured baseline of the live site, and every
-    checklist item that can be checked before the move passes;
-  - the content and the site have been restored from backup onto a clean test server, the pages work
-    there and removed content is still absent;
+  - parity is measured there, on the same approved content as the live site, against a freshly
+    captured baseline, and every checklist item that can be checked before the move passes;
+  - the latest approved content, with its assets and derived products, and a compatible release of
+    the site have been restored from backup onto a clean test server, as after losing the content
+    volume; the pages work there and removed content is still absent;
   - only one publisher will be publishing, and no publication is running;
   - I have given my explicit go-ahead.
-- After the move, the live domain shows the latest content, the rest of the checklist passes, a new
-  publication works there, and the Journal's GitHub Pages publishing is removed.
+- After the move, and before the work is reported as done: the original domain is served by the VPS
+  with the latest approved content, the rest of the checklist passes, a content-only publication
+  succeeds there and the Journal's GitHub Pages publishing is removed. That state is checked.
 - Only tested Docusaurus versions are supported, and the documentation says which.
 - The plugin has a public release with documentation, a runnable neutral example, and a draft
   write-up for the Docusaurus community that I submit myself.
 - If a condition for the move is not met, the domain does not move. If anything in this list is not
   met, the work is not reported as done.
 
+Scenarios for testing these later: [07-acceptance-scenarios.md](07-acceptance-scenarios.md).
+
 ## Narrowest useful version
 A routing proof in a minimal sample site: build once, then publish an article with a never-before-seen
 slug as data only. It loads by direct URL and by in-app navigation, an unknown path returns 404, and
 the built bundles, route table and process start time are unchanged. Updating and deleting work too.
 The new article's title and body are readable without JavaScript, provided by server-side rendering.
-The proof then covers one documentation page, including its place in the sidebar, and one JSON page,
-in a production build of a real Docusaurus site, with navigation both ways between built and newly
-published pages.
+The proof then covers one documentation page, including its sidebar entry, and one JSON page, next to
+an ordinary built page, in a production build of a real Docusaurus site: direct loading, readable
+without JavaScript, correct hydration, navigation both ways, and add, update and delete without a
+rebuild or restart.
 The chosen routing and rendering mechanism is recorded as a decision before features are added.
 Plan: [05-first-proof-plan.md](05-first-proof-plan.md).
 
@@ -122,3 +136,7 @@ Maintained.
 - There is no rollback of the move to the VPS at this point, so none is rehearsed.
 - Deferred: the plugin also goes to GitHub Packages, after npmjs.com.
 - Deferred: maybe support static-only hosting, such as GitHub Pages, for third-party sites.
+- Open: may a later publication that I explicitly approve bring a deleted article back?
+- Open: which caches does the site control, and how quickly must a removal reach them?
+- Open: do the curated project and series lists inside the Journal's React pages become data that
+  publishes without a rebuild, with the page design staying code?
