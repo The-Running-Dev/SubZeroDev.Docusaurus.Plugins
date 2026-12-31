@@ -31,7 +31,7 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 
 /** Resolves a manifest's file reference, which must stay inside the manifest's location. */
 export function fileUrl(file: unknown, manifestUrl: string): string {
-  if (!isText(file) || file.startsWith('/') || file.includes('\\') || /^[a-z][a-z0-9+.-]*:/i.test(file)) {
+  if (!isText(file) || file.startsWith('/') || file.includes('\\') || /%2f|%5c/i.test(file) || /^[a-z][a-z0-9+.-]*:/i.test(file)) {
     throw new ManifestInvalid(`"${String(file)}" is not a relative file reference.`);
   }
   const folder = new URL('.', manifestUrl).href;

@@ -26,5 +26,8 @@ describe('addresses', () => {
     assert.equal(from('?path=/content/../admin'), undefined);
     assert.equal(from('?path=https://example.com/content/a'), undefined);
     assert.equal(from('?other=1'), undefined);
+    assert.equal(from('?path=/content/100%25'), '/content/100%25');
+    assert.equal(from('?path=/content/%2541'), '/content/%2541');
+    assert.equal(from('?path=/content/%'), undefined);
   });
 });

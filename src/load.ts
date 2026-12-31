@@ -2,7 +2,11 @@ import { addressKey } from './address.js';
 import { fileUrl, ManifestInvalid, pageBody, parseManifest, type Manifest } from './format.js';
 
 export type ErrorKind =
-  'ManifestUnavailable' | 'ManifestInvalid' | 'ContentMissing' | 'PageNotFound';
+  | 'ManifestUnavailable'
+  | 'ManifestInvalid'
+  | 'ContentMissing'
+  | 'ContentUnavailable'
+  | 'PageNotFound';
 
 export type Page =
   | { status: 'ready'; title: string; body: string }
@@ -55,9 +59,15 @@ export async function loadPage(manifestUrl: string, address: string): Promise<Pa
 
   try {
     const response = await fetch(fileUrl(entry.file, manifestUrl), { cache: 'no-cache' });
-    if (!response.ok) throw new Error(`The content request answered ${response.status}.`);
+    if (!response.ok) {
+      const gone = response.status === 404 || response.status === 410;
+      return failed(
+        gone ? 'ContentMissing' : 'ContentUnavailable',
+        new Error(`The content request answered ${response.status}.`),
+      );
+    }
     return { status: 'ready', title: entry.title, body: pageBody(await response.text(), entry.format) };
   } catch (error) {
-    return failed('ContentMissing', error);
+    return failed('ContentUnavailable', error);
   }
 }

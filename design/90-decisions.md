@@ -4,12 +4,20 @@ Append-only. Newest at the top. The rejected alternatives are the point — with
 
 Once the entries pass 64 KiB, `node tools/decisions.ts --rotate` moves the oldest word for word into `design/decisions/` and lists every entry in an `## Index` here; `--show "<words>"` prints an archived one.
 
+## 2026-12-31 — S1: a content file that fails for another reason does not reload the page
+
+- **Context:** review found a network drop or server error was treated as a removed file.
+- **Chosen:** `ContentMissing` only for 404 or 410; otherwise `ContentUnavailable`, with a retry.
+- **Rejected:** reloading on any failure, which replaces a working site with the browser's offline
+  page.
+
 ## 2026-12-31 — S1: the redirect's `path` is everything after `?path=`
 
 - **Context:** the contract gives the redirect form but not how a path holding `&` or `+` is read,
   and a stock web server does not encode it.
-- **Chosen:** the loader reads the rest of the query as the path and decodes it once. It accepts only
-  a path below a runtime address, after dot segments are resolved.
+- **Chosen:** the loader reads the rest of the query as the path, as the web server passed it on, and
+  decodes it only when the whole path is encoded (it starts `%2F`). It accepts only a path below a
+  runtime address, after dot segments are resolved.
 - **Rejected:** standard query parsing, which would cut such a path at `&` and turn `+` into a space.
 
 ## 2026-12-31 — The plugin only reads; publishing is outside it

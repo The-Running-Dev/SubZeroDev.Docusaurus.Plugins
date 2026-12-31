@@ -15,7 +15,7 @@ export default function runtimeContentPlugin(
     throw new Error(`${pluginName}: "addresses" needs at least one address, such as "/content".`);
   }
   for (const address of addresses) {
-    if (!isNormalizedAddress(address) || address === '/') {
+    if (!isNormalizedAddress(address) || address === '/' || address.includes('%')) {
       throw new Error(`${pluginName}: "${address}" is not an address such as "/content".`);
     }
   }

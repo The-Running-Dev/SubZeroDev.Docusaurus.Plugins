@@ -32,7 +32,7 @@ describe('manifest', () => {
 
   test('keeps file references inside its own location', () => {
     assert.equal(fileUrl('pages/a.md', manifestUrl), 'https://content.example/site/pages/a.md');
-    for (const file of ['/a.md', '../a.md', 'https://other.example/a.md', '//other.example/a.md']) {
+    for (const file of ['/a.md', '../a.md', 'https://other.example/a.md', '//other.example/a.md', '..%2Fa.md', '..%5ca.md']) {
       assert.throws(() => fileUrl(file, manifestUrl), ManifestInvalid);
     }
   });

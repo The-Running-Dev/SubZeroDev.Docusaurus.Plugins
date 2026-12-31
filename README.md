@@ -27,7 +27,8 @@ plugins: [
 ],
 ```
 
-The web server has to send unknown addresses below each address to that address's `index.html`; see
+The web server has to send unknown addresses below each address to the page built for that address
+(`content/index.html`, or `content.html` with `trailingSlash: false`); see
 [sample/server](sample/server/). A manifest on another origin also needs that origin to allow the
 site to fetch it (CORS). The manifest format is in [the contract](design/20-contract.md).
 

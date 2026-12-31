@@ -138,6 +138,11 @@ for (const variant of ['rewrite', 'redirect']) {
       assert.equal(page.url(), `${origin}/content/?path=/elsewhere`);
     });
 
+    test('a redirect path the router cannot read is ignored', async () => {
+      await page.goto(`${origin}/content/?path=/content/%25zz%`);
+      await heading('Page Not Found');
+    });
+
     test('the pages raised no script errors', () => {
       assert.deepEqual(pageErrors, []);
     });
