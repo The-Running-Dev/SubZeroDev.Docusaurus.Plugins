@@ -1,7 +1,7 @@
 {
   "name": "@absolutezerodev/docusaurus-plugin-runtime-content",
   "version": "0.1.0-alpha.0",
-  "description": "Docusaurus plugin for runtime content",
+  "description": "Docusaurus plugin that shows content from a manifest URL without rebuilding the site",
   "main": "dist/index.js",
   "type": "module",
   "exports": {
@@ -19,6 +19,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "prepack": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && npm run build",
     "test": "tsc -p tsconfig.test.json && node --import tsx --test \"tests/*.test.ts\"",
     "lint": "eslint . --max-warnings 0",
     "start": "npm run build:sample && docker compose -f sample/docker-compose.yml up",
@@ -58,7 +59,8 @@
     "url": "git+https://github.com/The-Running-Dev/SubZeroDev.Docusaurus.Plugins.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
