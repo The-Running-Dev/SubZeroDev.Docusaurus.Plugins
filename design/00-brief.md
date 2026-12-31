@@ -47,6 +47,9 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   without JavaScript. An unknown or removed path returns a real 404.
 - The plugin's documentation states what a developer's host must run to serve a newly published page
   that way, and the runnable example includes it.
+- Downloaded content cannot inject script into a page: it is treated as untrusted when rendered, on
+  the server and in the browser, and tests with malicious samples show it. Plan:
+  [06-script-injection-plan.md](06-script-injection-plan.md).
 - A broken or interrupted publication leaves the previous content live, and an earlier content
   snapshot can be restored.
 - The Journal works at its original URLs on the VPS with what it has today, including clean mode,
