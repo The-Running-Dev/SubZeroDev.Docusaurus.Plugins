@@ -59,6 +59,8 @@ On 2026-12-29 one observed build job took about 194 s, about 95 s of it the Docu
   search, complete RSS and Atom feeds, sitemap, SEO, redirects and the read-only MCP content bundle.
 - Parity is measured against a freshly captured baseline of the live site, and rollback has been
   rehearsed, before the production domain moves.
+- A checklist is written from the live site before building starts, and the domain moves only when
+  every item on it passes.
 - The production cutover happens only after my explicit go-ahead.
 - Once the new server is live, the Journal's GitHub Pages publishing is removed, as part of the move.
 - The plugin has a public release with documentation, a runnable neutral example, and a draft
